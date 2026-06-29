@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="Sr. Full Stack Interview Prep — AI Mock Interviews, Concept Sheets, Daily Practice">
+<title>Interview Coach — Sr. Full Stack</title>
+<style>:root{--font-main:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;--font-mono:"Courier New",Courier,monospace;}</style>
+<style>
+/* ─── TOKENS ─────────────────────────────────────────────── */
+:root {
+  --bg:       #0a0b14;
+  --s1:       #0f1020;
+  --s2:       #171828;
+  --s3:       #1f2035;
+  --bd:       #272840;
+  --bd2:      #343560;
+  --green:    #22d3a0;
+  --green-d:  #16a37a;
+  --purple:   #9b7ff4;
+  --orange:   #f97316;
+  --sky:      #38bdf8;
+  --pink:     #f472b6;
+  --yellow:   #fbbf24;
+  --red:      #f87171;
+  --tx:       #dde1f5;
+  --tx2:      #7e83a8;
+  --tx3:      #43476a;
+  --mono:     var(--font-mono);
+  --sans:     var(--font-main);
+  --r:        12px;
+  --r-sm:     8px;
+  --safe-b:   env(safe-area-inset-bottom, 0px);
+}
+
+/* ─── RESET ──────────────────────────────────────────────── */
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{height:100%;overflow:hidden;}
+body{
+  font-family:var(--sans);background:var(--bg);color:var(--tx);
+  height:100%;overflow:hidden;display:flex;flex-direction:column;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─── SCROLLBAR ───────────────────────────────────────────── */
+::-webkit-scrollbar{width:3px;height:3px;}
+::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:2px;}
+
+/* ─── APP SHELL ──────────────────────────────────────────── */
+#app{flex:1;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+
+/* ─── BOTTOM NAV ─────────────────────────────────────────── */
+.bnav{
+  display:flex;background:var(--s1);
+  border-top:1px solid var(--bd);
+  padding-bottom:var(--safe-b);
+  flex-shrink:0;z-index:50;
+}
+.bnav-item{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  gap:3px;padding:10px 4px 8px;cursor:pointer;
+  transition:color .15s;color:var(--tx3);border:none;background:none;
+  font-family:var(--sans);
+}
+.bnav-item.active{color:var(--green);}
+.bnav-item:active{opacity:.7;}
+.bnav-icon{font-size:20px;line-height:1;}
+.bnav-label{font-size:10px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;}
+
+/* ─── PAGES ──────────────────────────────────────────────── */
+.page{display:none;flex:1;flex-direction:column;overflow:hidden;}
+.page.active{display:flex;}
+
+/* ─── PAGE HEADER ────────────────────────────────────────── */
+.phead{
+  padding:16px 18px 12px;
+  background:var(--s1);border-bottom:1px solid var(--bd);
+  flex-shrink:0;
+}
+.phead-top{display:flex;align-items:center;justify-content:space-between;}
+.phead h1{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+.phead p{font-size:13px;color:var(--tx2);margin-top:3px;}
+.phead-badge{
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  padding:4px 10px;border-radius:100px;
+  background:rgba(34,211,160,.1);color:var(--green);
+  border:1px solid rgba(34,211,160,.25);
+}
+
+/* ─── SCROLL AREA ────────────────────────────────────────── */
+.scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 18px;}
+.scroll.np{padding:0;}
+
+/* ─── HOME PAGE ──────────────────────────────────────────── */
+.home-hero{
+  margin:-0px -0px 0;
+  background:linear-gradient(160deg,rgba(34,211,160,.07) 0%,rgba(155,127,244,.05) 60%,transparent 100%);
+  border-bottom:1px solid var(--bd);
+  padding:24px 18px 20px;
+}
+.streak-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+.streak-box{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);
+  padding:12px 16px;display:flex;align-items:center;gap:10px;flex:1;
+}
+.streak-num{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--orange);}
+.streak-meta{}
+.streak-meta span{display:block;}
+.streak-meta .sl{font-size:11px;color:var(--tx2);text-transform:uppercase;letter-spacing:.5px;}
+.streak-meta .sv{font-size:13px;font-weight:600;}
+
+.xp-box{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);
+  padding:12px 16px;display:flex;align-items:center;gap:10px;flex:1;
+}
+.xp-num{font-family:var(--mono);font-size:28px;font-weight:700;color:var(--purple);}
+
+.progress-bar-wrap{margin-bottom:8px;}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:var(--tx2);margin-bottom:6px;}
+.progress-bar{height:6px;background:var(--s3);border-radius:3px;overflow:hidden;}
+.progress-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--green),var(--sky));transition:width .5s ease;}
+
+.section-label{
+  font-family:var(--mono);font-size:10px;text-transform:uppercase;
+  letter-spacing:1.5px;color:var(--tx3);margin:20px 0 10px;
+}
+
+/* Quick action grid */
+.qa-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px;}
+.qa-card{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);
+  padding:16px 14px;cursor:pointer;transition:all .15s;
+  display:flex;flex-direction:column;gap:8px;
+  position:relative;overflow:hidden;
+}
+.qa-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--cc);}
+.qa-card:active{transform:scale(.97);}
+.qa-card-icon{font-size:22px;}
+.qa-card h3{font-size:14px;font-weight:700;line-height:1.2;}
+.qa-card p{font-size:11px;color:var(--tx2);line-height:1.4;}
+.qa-card-arr{position:absolute;top:14px;right:14px;color:var(--tx3);font-size:14px;}
+
+/* Daily topics */
+.topic-row{display:flex;flex-direction:column;gap:8px;}
+.topic-item{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r-sm);
+  padding:12px 14px;display:flex;align-items:center;gap:12px;cursor:pointer;
+  transition:all .15s;
+}
+.topic-item:active{background:var(--s3);}
+.topic-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.topic-item h4{font-size:13px;font-weight:600;flex:1;}
+.topic-item .ti-meta{font-size:11px;color:var(--tx2);}
+.topic-check{font-size:16px;color:var(--tx3);}
+.topic-check.done{color:var(--green);}
+
+/* ─── CONCEPTS PAGE ──────────────────────────────────────── */
+.concept-tabs{
+  display:flex;gap:6px;padding:12px 18px;overflow-x:auto;
+  border-bottom:1px solid var(--bd);background:var(--s1);flex-shrink:0;
+  scrollbar-width:none;
+}
+.concept-tabs::-webkit-scrollbar{display:none;}
+.ctab{
+  padding:6px 14px;border-radius:100px;border:1px solid var(--bd);
+  font-size:12px;font-weight:600;color:var(--tx2);cursor:pointer;
+  white-space:nowrap;transition:all .15s;background:none;font-family:var(--sans);
+  flex-shrink:0;
+}
+.ctab.active{border-color:var(--green);color:var(--green);background:rgba(34,211,160,.08);}
+
+.concept-list{display:flex;flex-direction:column;gap:10px;}
+.ccard{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);
+  overflow:hidden;cursor:pointer;
+}
+.ccard-head{
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+}
+.ccard-icon{
+  width:38px;height:38px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+}
+.ccard-meta{flex:1;}
+.ccard-meta h3{font-size:14px;font-weight:700;margin-bottom:2px;}
+.ccard-meta p{font-size:11px;color:var(--tx2);}
+.ccard-chevron{color:var(--tx3);font-size:16px;transition:transform .2s;}
+.ccard.open .ccard-chevron{transform:rotate(90deg);}
+.ccard-body{
+  display:none;padding:0 16px 16px;
+  font-size:13px;line-height:1.7;color:var(--tx2);
+  border-top:1px solid var(--bd);
+}
+.ccard.open .ccard-body{display:block;}
+.ccard-body h3{color:var(--tx);font-size:14px;font-weight:700;margin:12px 0 6px;}
+.ccard-body h4{color:var(--green);font-size:12px;font-family:var(--mono);margin:10px 0 5px;font-weight:600;}
+.ccard-body code{
+  font-family:var(--mono);font-size:11px;
+  background:rgba(34,211,160,.08);color:var(--green);
+  padding:1px 5px;border-radius:3px;
+}
+.ccard-body pre{
+  background:var(--s1);border:1px solid var(--bd);border-radius:var(--r-sm);
+  padding:12px;margin:8px 0;overflow-x:auto;
+  font-family:var(--mono);font-size:11px;line-height:1.6;color:var(--tx);
+}
+.ccard-body ul{padding-left:16px;margin:6px 0;}
+.ccard-body li{margin-bottom:4px;}
+.ccard-body strong{color:var(--tx);font-weight:600;}
+.ccard-body .tip{
+  background:rgba(34,211,160,.06);border:1px solid rgba(34,211,160,.2);
+  border-radius:var(--r-sm);padding:10px 12px;margin:10px 0;
+  font-size:12px;
+}
+.ccard-body .tip::before{content:'💡 ';font-size:13px;}
+.ccard-body .warn{
+  background:rgba(249,115,22,.06);border:1px solid rgba(249,115,22,.2);
+  border-radius:var(--r-sm);padding:10px 12px;margin:10px 0;
+  font-size:12px;
+}
+.ccard-body .warn::before{content:'⚠️ ';}
+
+/* ─── QUIZ PAGE ──────────────────────────────────────────── */
+.quiz-home{padding:16px 18px;display:flex;flex-direction:column;gap:12px;}
+.quiz-topic-btn{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);
+  padding:16px;display:flex;align-items:center;gap:14px;cursor:pointer;
+  transition:all .15s;
+}
+.quiz-topic-btn:active{background:var(--s3);}
+.qtb-icon{
+  width:44px;height:44px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;
+}
+.qtb-meta{flex:1;}
+.qtb-meta h3{font-size:15px;font-weight:700;margin-bottom:2px;}
+.qtb-meta p{font-size:12px;color:var(--tx2);}
+.qtb-count{
+  font-family:var(--mono);font-size:11px;color:var(--tx3);
+  background:var(--s3);padding:4px 8px;border-radius:6px;
+}
+
+/* Quiz active */
+.quiz-active{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.quiz-topbar{
+  padding:12px 18px;background:var(--s1);border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;gap:12px;flex-shrink:0;
+}
+.quiz-back{
+  background:none;border:1px solid var(--bd);color:var(--tx2);
+  padding:6px 12px;border-radius:var(--r-sm);font-size:12px;cursor:pointer;
+  font-family:var(--sans);
+}
+.quiz-progress-wrap{flex:1;}
+.quiz-progress-bar{height:4px;background:var(--s3);border-radius:2px;overflow:hidden;}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--sky));transition:width .3s;}
+.quiz-counter{font-family:var(--mono);font-size:11px;color:var(--tx2);white-space:nowrap;}
+
+.quiz-scroll{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:20px 18px;}
+
+.q-difficulty{
+  font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:1px;
+  padding:3px 8px;border-radius:100px;margin-bottom:12px;display:inline-block;
+}
+.diff-easy{background:rgba(34,211,160,.1);color:var(--green);border:1px solid rgba(34,211,160,.2);}
+.diff-med{background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.2);}
+.diff-hard{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.2);}
+
+.q-text{font-size:17px;font-weight:700;line-height:1.5;margin-bottom:20px;letter-spacing:-.2px;}
+.q-hint{font-size:13px;color:var(--tx2);margin-bottom:20px;font-style:italic;}
+
+.q-options{display:flex;flex-direction:column;gap:10px;}
+.q-option{
+  background:var(--s2);border:1.5px solid var(--bd);border-radius:var(--r);
+  padding:14px 16px;cursor:pointer;transition:all .15s;
+  display:flex;align-items:flex-start;gap:12px;text-align:left;
+  font-family:var(--sans);width:100%;
+}
+.q-option:active{transform:scale(.98);}
+.q-opt-letter{
+  width:26px;height:26px;border-radius:6px;background:var(--s3);
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--tx2);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.q-opt-text{font-size:13px;line-height:1.5;color:var(--tx);flex:1;}
+.q-option.selected{border-color:var(--purple);background:rgba(155,127,244,.06);}
+.q-option.selected .q-opt-letter{background:var(--purple);color:#fff;}
+.q-option.correct{border-color:var(--green)!important;background:rgba(34,211,160,.06)!important;}
+.q-option.correct .q-opt-letter{background:var(--green)!important;color:#000!important;}
+.q-option.wrong{border-color:var(--red)!important;background:rgba(248,113,113,.06)!important;}
+.q-option.wrong .q-opt-letter{background:var(--red)!important;color:#fff!important;}
+.q-option:disabled,.q-option[disabled]{cursor:default;}
+
+.q-explanation{
+  margin-top:16px;background:var(--s1);border:1px solid var(--bd);
+  border-radius:var(--r);padding:14px 16px;display:none;
+}
+.q-explanation.show{display:block;}
+.q-exp-title{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px;}
+.q-exp-text{font-size:13px;line-height:1.6;color:var(--tx2);}
+.q-exp-text code{font-family:var(--mono);font-size:11px;background:var(--s3);padding:1px 4px;border-radius:3px;color:var(--green);}
+.q-exp-text pre{background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:10px;margin:8px 0;font-family:var(--mono);font-size:11px;overflow-x:auto;line-height:1.5;}
+
+.quiz-action-bar{
+  padding:14px 18px;background:var(--s1);border-top:1px solid var(--bd);
+  flex-shrink:0;padding-bottom:calc(14px + var(--safe-b));
+}
+.q-submit-btn{
+  width:100%;padding:15px;border-radius:var(--r);border:none;
+  background:linear-gradient(135deg,var(--green),var(--sky));
+  color:#000;font-size:15px;font-weight:800;cursor:pointer;
+  transition:opacity .15s;font-family:var(--sans);letter-spacing:.2px;
+}
+.q-submit-btn:disabled{opacity:.3;cursor:default;}
+.q-submit-btn:active:not(:disabled){opacity:.8;}
+
+.quiz-result{
+  padding:32px 18px;display:flex;flex-direction:column;align-items:center;gap:16px;
+}
+.result-circle{
+  width:120px;height:120px;border-radius:50%;
+  background:conic-gradient(var(--green) 0% var(--pct,70%), var(--s3) var(--pct,70%) 100%);
+  display:flex;align-items:center;justify-content:center;position:relative;
+}
+.result-inner{
+  width:90px;height:90px;border-radius:50%;background:var(--bg);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+}
+.result-pct{font-family:var(--mono);font-size:24px;font-weight:700;color:var(--green);}
+.result-label{font-size:10px;color:var(--tx2);}
+.result-title{font-size:22px;font-weight:800;text-align:center;}
+.result-sub{font-size:14px;color:var(--tx2);text-align:center;line-height:1.5;}
+.result-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;width:100%;}
+.rstat{background:var(--s2);border:1px solid var(--bd);border-radius:var(--r-sm);padding:12px;text-align:center;}
+.rstat-num{font-family:var(--mono);font-size:20px;font-weight:700;}
+.rstat-label{font-size:10px;color:var(--tx2);margin-top:2px;text-transform:uppercase;letter-spacing:.5px;}
+.result-btn{
+  width:100%;padding:15px;border-radius:var(--r);border:none;cursor:pointer;
+  font-size:14px;font-weight:700;font-family:var(--sans);transition:opacity .15s;
+}
+.result-btn:active{opacity:.8;}
+.result-btn.primary{background:linear-gradient(135deg,var(--green),var(--sky));color:#000;}
+.result-btn.sec{background:var(--s2);color:var(--tx);border:1px solid var(--bd);}
+
+/* ─── PLANNER PAGE ───────────────────────────────────────── */
+.week-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 18px;background:var(--s1);border-bottom:1px solid var(--bd);flex-shrink:0;
+}
+.week-nav button{
+  background:var(--s2);border:1px solid var(--bd);color:var(--tx);
+  width:34px;height:34px;border-radius:var(--r-sm);font-size:16px;cursor:pointer;
+}
+.week-title{font-size:15px;font-weight:700;}
+
+.day-tabs-wrap{
+  display:flex;gap:6px;padding:10px 18px;overflow-x:auto;
+  border-bottom:1px solid var(--bd);background:var(--s1);flex-shrink:0;scrollbar-width:none;
+}
+.day-tabs-wrap::-webkit-scrollbar{display:none;}
+.day-tab{
+  display:flex;flex-direction:column;align-items:center;gap:2px;
+  min-width:44px;padding:8px 4px;border-radius:var(--r-sm);
+  cursor:pointer;transition:all .15s;border:1px solid transparent;background:none;
+}
+.day-tab.active{background:var(--s3);border-color:var(--bd2);}
+.day-tab.today .dt-num{color:var(--green);}
+.dt-name{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--tx3);}
+.dt-num{font-family:var(--mono);font-size:18px;font-weight:700;color:var(--tx2);}
+.dt-dot{width:5px;height:5px;border-radius:50%;background:transparent;}
+.day-tab.done .dt-dot{background:var(--green);}
+
+.plan-day{padding:16px 18px;display:flex;flex-direction:column;gap:12px;}
+.plan-block{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);
+  overflow:hidden;
+}
+.plan-block-head{
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+}
+.pb-color{width:4px;height:44px;border-radius:2px;flex-shrink:0;}
+.pb-meta{flex:1;}
+.pb-time{font-family:var(--mono);font-size:10px;color:var(--tx3);margin-bottom:2px;}
+.pb-title{font-size:14px;font-weight:700;}
+.pb-check{
+  width:28px;height:28px;border-radius:6px;border:1.5px solid var(--bd2);
+  background:none;display:flex;align-items:center;justify-content:center;
+  font-size:14px;cursor:pointer;transition:all .15s;flex-shrink:0;
+}
+.pb-check.done{background:var(--green);border-color:var(--green);color:#000;}
+.plan-block-items{
+  padding:0 16px 14px 36px;display:none;
+  font-size:12px;color:var(--tx2);line-height:1.7;
+}
+.plan-block.open .plan-block-items{display:block;}
+.plan-block-items ul{padding-left:12px;}
+.plan-block-items li{margin-bottom:3px;}
+.plan-block-items strong{color:var(--tx);}
+.plan-block-items .lc-tag{
+  display:inline;font-family:var(--mono);font-size:9px;
+  background:rgba(244,114,182,.12);color:var(--pink);
+  padding:1px 4px;border-radius:3px;margin-left:3px;
+}
+
+.plan-lc-row{display:flex;flex-direction:column;gap:8px;}
+.lc-problem{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r-sm);
+  padding:12px 14px;display:flex;align-items:center;gap:10px;
+}
+.lc-diff-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.lc-name{flex:1;font-size:13px;font-weight:600;}
+.lc-topic{font-size:11px;color:var(--tx3);font-family:var(--mono);}
+.lc-status{font-size:16px;}
+
+/* ─── MOCK PAGE ──────────────────────────────────────────── */
+.mock-modes{display:flex;flex-direction:column;gap:10px;padding:16px 18px;}
+.mock-mode-btn{
+  background:var(--s2);border:1px solid var(--bd);border-radius:var(--r);
+  padding:18px 16px;display:flex;align-items:center;gap:14px;cursor:pointer;
+  transition:all .15s;
+}
+.mock-mode-btn:active{background:var(--s3);}
+.mock-mode-icon{
+  width:48px;height:48px;border-radius:var(--r-sm);
+  display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;
+}
+.mock-meta{flex:1;}
+.mock-meta h3{font-size:15px;font-weight:700;margin-bottom:3px;}
+.mock-meta p{font-size:12px;color:var(--tx2);line-height:1.4;}
+.mock-arr{font-size:18px;color:var(--tx3);}
+
+/* Chat UI */
+.chat-view{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.chat-topbar{
+  padding:12px 16px;background:var(--s1);border-bottom:1px solid var(--bd);
+  display:flex;align-items:center;gap:10px;flex-shrink:0;
+}
+.chat-back{
+  background:none;border:none;color:var(--tx2);font-size:20px;cursor:pointer;
+  padding:4px;line-height:1;
+}
+.chat-info{flex:1;}
+.chat-info h3{font-size:14px;font-weight:700;}
+.chat-info p{font-size:11px;color:var(--tx2);}
+.chat-score{
+  font-family:var(--mono);font-size:12px;font-weight:700;color:var(--yellow);
+  background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);
+  padding:4px 10px;border-radius:100px;
+}
+
+.chat-msgs{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px;display:flex;flex-direction:column;gap:12px;}
+
+.cmsg{display:flex;gap:8px;max-width:92%;}
+.cmsg.ai{align-self:flex-start;}
+.cmsg.user{align-self:flex-end;flex-direction:row-reverse;}
+.cmsg-av{
+  width:30px;height:30px;border-radius:8px;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:14px;
+}
+.cmsg.ai .cmsg-av{background:linear-gradient(135deg,rgba(34,211,160,.2),rgba(155,127,244,.2));border:1px solid var(--bd);}
+.cmsg.user .cmsg-av{background:var(--s2);border:1px solid var(--bd);}
+.cmsg-bubble{
+  border-radius:12px;padding:12px 14px;font-size:13.5px;line-height:1.65;
+}
+.cmsg.ai .cmsg-bubble{background:var(--s2);border:1px solid var(--bd);border-top-left-radius:2px;}
+.cmsg.user .cmsg-bubble{background:var(--s3);border:1px solid var(--bd2);border-top-right-radius:2px;}
+.cmsg-bubble strong{color:var(--green);font-weight:600;}
+.cmsg-bubble code{font-family:var(--mono);font-size:11px;background:rgba(34,211,160,.08);padding:1px 4px;border-radius:3px;color:var(--green);}
+.cmsg-bubble pre{background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:10px;margin:8px 0;overflow-x:auto;font-family:var(--mono);font-size:11px;line-height:1.5;}
+.cmsg-bubble ul{padding-left:16px;margin:6px 0;}
+.cmsg-bubble li{margin-bottom:3px;}
+
+.typing{display:flex;gap:4px;align-items:center;padding:2px 0;}
+.typing span{width:5px;height:5px;border-radius:50%;background:var(--tx3);animation:bounce .9s infinite;}
+.typing span:nth-child(2){animation-delay:.15s;}
+.typing span:nth-child(3){animation-delay:.3s;}
+@keyframes bounce{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-5px)}}
+
+.fb-pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.fb-pill{padding:3px 8px;border-radius:100px;font-size:11px;font-weight:600;display:inline-flex;align-items:center;gap:3px;}
+.fp-good{background:rgba(34,211,160,.1);color:var(--green);border:1px solid rgba(34,211,160,.25);}
+.fp-ok{background:rgba(251,191,36,.1);color:var(--yellow);border:1px solid rgba(251,191,36,.25);}
+.fp-bad{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.25);}
+.fp-score{background:rgba(155,127,244,.1);color:var(--purple);border:1px solid rgba(155,127,244,.25);font-family:var(--mono);}
+
+.chat-inputbar{
+  padding:10px 14px;background:var(--s1);border-top:1px solid var(--bd);flex-shrink:0;
+  padding-bottom:calc(10px + var(--safe-b));
+}
+.chat-hint-row{display:flex;gap:6px;margin-bottom:8px;overflow-x:auto;scrollbar-width:none;}
+.chat-hint-row::-webkit-scrollbar{display:none;}
+.hint-chip{
+  padding:5px 12px;border-radius:100px;border:1px solid var(--bd);
+  font-size:11px;color:var(--tx2);white-space:nowrap;cursor:pointer;
+  background:none;font-family:var(--sans);transition:all .15s;flex-shrink:0;
+}
+.hint-chip:active{background:var(--s3);}
+.chat-row{display:flex;gap:8px;align-items:flex-end;}
+.chat-textarea{
+  flex:1;background:var(--s2);border:1px solid var(--bd);border-radius:10px;
+  padding:10px 12px;color:var(--tx);font-family:var(--sans);font-size:14px;
+  line-height:1.4;resize:none;min-height:42px;max-height:120px;outline:none;
+}
+.chat-textarea:focus{border-color:var(--bd2);}
+.chat-send{
+  width:42px;height:42px;border-radius:10px;border:none;
+  background:var(--green);color:#000;font-size:18px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;transition:opacity .15s;
+}
+.chat-send:active{opacity:.7;}
+.chat-send:disabled{opacity:.3;}
+
+/* ─── INSTALL BANNER ─────────────────────────────────────── */
+.install-banner{
+  background:linear-gradient(135deg,rgba(34,211,160,.1),rgba(155,127,244,.1));
+  border:1px solid rgba(34,211,160,.25);border-radius:var(--r);
+  padding:14px 16px;display:flex;align-items:center;gap:12px;margin-bottom:16px;
+}
+.install-banner.hidden{display:none;}
+.ib-icon{font-size:24px;flex-shrink:0;}
+.ib-text{flex:1;}
+.ib-text h4{font-size:13px;font-weight:700;margin-bottom:2px;}
+.ib-text p{font-size:11px;color:var(--tx2);}
+.ib-btn{
+  background:var(--green);color:#000;border:none;border-radius:var(--r-sm);
+  padding:8px 14px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;
+  font-family:var(--sans);
+}
+
+/* ─── LOADING ────────────────────────────────────────────── */
+.splash{
+  position:fixed;inset:0;background:var(--bg);z-index:1000;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;
+  transition:opacity .4s;
+}
+.splash.hide{opacity:0;pointer-events:none;}
+.splash-logo{font-size:48px;animation:pop .5s ease;}
+@keyframes pop{from{transform:scale(.5);opacity:0}to{transform:scale(1);opacity:1}}
+.splash-title{font-size:22px;font-weight:800;letter-spacing:-.5px;}
+.splash-sub{font-size:13px;color:var(--tx2);}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div class="splash" id="splash">
+  <div class="splash-logo">🎯</div>
+  <div class="splash-title">Interview Coach</div>
+  <div class="splash-sub">Sr. Full Stack Edition</div>
+</div>
+
+<div id="app">
+
+  <!-- ═══════════ HOME PAGE ═══════════ -->
+  <div class="page active" id="page-home">
+    <div class="phead">
+      <div class="phead-top">
+        <h1>Good Morning 👋</h1>
+        <div class="phead-badge" id="todayBadge">Day 1</div>
+      </div>
+      <p>Your Sr. Full Stack Interview is closer than you think.</p>
+    </div>
+    <div class="scroll">
+
+      <!-- Install banner -->
+      <div class="install-banner hidden" id="installBanner">
+        <div class="ib-icon">📱</div>
+        <div class="ib-text">
+          <h4>Install as App</h4>
+          <p>Add to home screen for daily offline access</p>
+        </div>
+        <button class="ib-btn" id="installBtn">Install</button>
+      </div>
+
+      <!-- Streak & XP -->
+      <div class="streak-row">
+        <div class="streak-box">
+          <div class="streak-num" id="streakNum">0</div>
+          <div class="streak-meta">
+            <span class="sl">Streak</span>
+            <span class="sv">🔥 Days</span>
+          </div>
+        </div>
+        <div class="xp-box">
+          <div class="xp-num" id="xpNum">0</div>
+          <div class="streak-meta">
+            <span class="sl">XP Points</span>
+            <span class="sv">⭐ Earned</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-bar-wrap">
+        <div class="progress-label">
+          <span>14-Day Plan Progress</span>
+          <span id="planPct">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="planProgress" style="width:0%"></div>
+        </div>
+      </div>
+
+      <!-- Quick actions -->
+      <div class="section-label">Quick Start</div>
+      <div class="qa-grid">
+        <div class="qa-card" style="--cc:var(--green)" onclick="nav('mock');setTimeout(()=>startMock('mock'),100)">
+          <div class="qa-card-icon">🎯</div>
+          <h3>Mock Interview</h3>
+          <p>Full AI interview session</p>
+          <span class="qa-card-arr">↗</span>
+        </div>
+        <div class="qa-card" style="--cc:var(--purple)" onclick="nav('quiz')">
+          <div class="qa-card-icon">⚡</div>
+          <h3>Quick Quiz</h3>
+          <p>Concept flashcards</p>
+          <span class="qa-card-arr">↗</span>
+        </div>
+        <div class="qa-card" style="--cc:var(--sky)" onclick="nav('concepts')">
+          <div class="qa-card-icon">📖</div>
+          <h3>Concepts</h3>
+          <p>Cheat sheets & notes</p>
+          <span class="qa-card-arr">↗</span>
+        </div>
+        <div class="qa-card" style="--cc:var(--orange)" onclick="nav('planner')">
+          <div class="qa-card-icon">📅</div>
+          <h3>Day Plan</h3>
+          <p>Today's 3-hour schedule</p>
+          <span class="qa-card-arr">↗</span>
+        </div>
+      </div>
+
+      <!-- Today's topics -->
+      <div class="section-label">Today's Focus</div>
+      <div class="topic-row" id="todayTopics"></div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════ CONCEPTS PAGE ═══════════ -->
+  <div class="page" id="page-concepts">
+    <div class="phead">
+      <h1>📖 Concepts</h1>
+      <p>Tap any card to expand. Works offline.</p>
+    </div>
+    <div class="concept-tabs" id="conceptTabs"></div>
+    <div class="scroll">
+      <div class="concept-list" id="conceptList"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ QUIZ PAGE ═══════════ -->
+  <div class="page" id="page-quiz">
+    <div id="quiz-home-view">
+      <div class="phead">
+        <h1>⚡ Quick Quiz</h1>
+        <p>Test your knowledge — scored instantly</p>
+      </div>
+      <div class="quiz-home" id="quizTopicList"></div>
+    </div>
+    <div id="quiz-active-view" style="display:none;flex:1;flex-direction:column;overflow:hidden;"></div>
+  </div>
+
+  <!-- ═══════════ PLANNER PAGE ═══════════ -->
+  <div class="page" id="page-planner">
+    <div class="phead">
+      <h1>📅 14-Day Plan</h1>
+      <p>3 hours/day · Track your daily sessions</p>
+    </div>
+    <div class="week-nav">
+      <button onclick="changeWeek(-1)">‹</button>
+      <span class="week-title" id="weekTitle">Week 1 — Foundations</span>
+      <button onclick="changeWeek(1)">›</button>
+    </div>
+    <div class="day-tabs-wrap" id="dayTabs"></div>
+    <div class="scroll np">
+      <div class="plan-day" id="planDay"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════ MOCK PAGE ═══════════ -->
+  <div class="page" id="page-mock">
+    <div id="mock-home-view">
+      <div class="phead">
+        <h1>🎯 AI Interview</h1>
+        <p>Real questions · Instant scoring</p>
+      </div>
+      <div class="mock-modes" id="mockModes"></div>
+    </div>
+    <div class="chat-view" id="chat-view" style="display:none;flex-direction:column;overflow:hidden;"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bnav">
+    <button class="bnav-item active" onclick="nav('home')">
+      <span class="bnav-icon">🏠</span>
+      <span class="bnav-label">Home</span>
+    </button>
+    <button class="bnav-item" onclick="nav('concepts')">
+      <span class="bnav-icon">📖</span>
+      <span class="bnav-label">Concepts</span>
+    </button>
+    <button class="bnav-item" onclick="nav('quiz')">
+      <span class="bnav-icon">⚡</span>
+      <span class="bnav-label">Quiz</span>
+    </button>
+    <button class="bnav-item" onclick="nav('planner')">
+      <span class="bnav-icon">📅</span>
+      <span class="bnav-label">Planner</span>
+    </button>
+    <button class="bnav-item" onclick="nav('mock')">
+      <span class="bnav-icon">🎯</span>
+      <span class="bnav-label">Mock</span>
+    </button>
+  </nav>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════════════
+// CONCEPTS DATA
+// ═══════════════════════════════════════════════
+const CONCEPTS = {
+  java: {
+    label: 'Java', icon: '☕', color: '#f89820',
+    cards: [
+      {
+        title: 'HashMap Internals',
+        tag: 'Collections',
+        body: `<h3>How HashMap Works</h3>
+<p>HashMap uses an array of buckets. Each entry stores key, value, hash, and next pointer.</p>
+<h4>Put Operation</h4>
+<pre>hash = key.hashCode() ^ (hash >>> 16)
+index = hash & (capacity - 1)
+// Place in bucket, chain on collision</pre>
+<h4>Key Facts</h4>
+<ul>
+<li>Default capacity: <strong>16</strong>, load factor: <strong>0.75</strong></li>
+<li>Rehashes when size > capacity × 0.75</li>
+<li>Java 8+: bucket → Red-Black Tree when > 8 entries</li>
+<li>Time complexity: O(1) avg, O(n) worst</li>
+</ul>
+<div class="tip">Always override both <code>equals()</code> AND <code>hashCode()</code> together. If two objects are equal, they MUST have same hash code.</div>
+<h4>ConcurrentHashMap vs Hashtable</h4>
+<ul>
+<li>Hashtable: synchronized entire map (slow)</li>
+<li>ConcurrentHashMap: segment-level lock (Java 7) → CAS + synchronized per bucket (Java 8)</li>
+</ul>`
+      },
+      {
+        title: 'Java 8+ Stream API',
+        tag: 'Functional',
+        body: `<h4>Stream Pipeline Pattern</h4>
+<pre>employees.stream()
+  .filter(e -> e.getSalary() > 50000)  // intermediate
+  .sorted(Comparator.comparing(Employee::getDept))
+  .map(Employee::getName)              // intermediate
+  .collect(Collectors.toList());       // terminal (triggers)</pre>
+<h4>Intermediate (Lazy) Operations</h4>
+<ul>
+<li><code>filter(Predicate)</code> · <code>map(Function)</code> · <code>flatMap(Function)</code></li>
+<li><code>distinct()</code> · <code>sorted()</code> · <code>limit(n)</code> · <code>skip(n)</code></li>
+</ul>
+<h4>Terminal (Eager) Operations</h4>
+<ul>
+<li><code>collect()</code> · <code>forEach()</code> · <code>reduce()</code> · <code>count()</code></li>
+<li><code>findFirst()</code> · <code>anyMatch()</code> · <code>min()</code> · <code>max()</code></li>
+</ul>
+<h4>Common Collectors</h4>
+<pre>// Group by department
+Map&lt;String, List&lt;Employee&gt;&gt; byDept =
+  employees.stream()
+    .collect(Collectors.groupingBy(Employee::getDept));
+
+// Average salary
+OptionalDouble avg = employees.stream()
+  .mapToDouble(Employee::getSalary).average();</pre>
+<div class="tip">Streams are lazy — intermediate ops only run when a terminal op is called.</div>`
+      },
+      {
+        title: 'Multithreading & Concurrency',
+        tag: 'Concurrency',
+        body: `<h3>Thread Safety Toolkit</h3>
+<h4>synchronized</h4>
+<pre>// Object-level lock
+synchronized(this) { /* critical section */ }
+
+// Class-level lock
+synchronized(MyClass.class) { /* static critical */ }</pre>
+<h4>volatile vs atomic</h4>
+<ul>
+<li><code>volatile</code>: visibility only — all threads see latest write. NOT atomic.</li>
+<li><code>AtomicInteger</code>: lock-free, uses CAS (Compare-And-Swap)</li>
+</ul>
+<h4>CompletableFuture (Java 8+)</h4>
+<pre>CompletableFuture
+  .supplyAsync(() -> fetchUser(id))      // async
+  .thenApply(user -> enrich(user))       // transform
+  .thenCombine(fetchOrders(id),          // combine
+    (user, orders) -> new Profile(user, orders))
+  .exceptionally(ex -> Profile.empty()); // handle error</pre>
+<h4>Deadlock Conditions (all 4 required)</h4>
+<ul>
+<li>Mutual exclusion · Hold-and-wait · No preemption · Circular wait</li>
+</ul>
+<div class="warn">Never call blocking operations inside synchronized blocks. Use java.util.concurrent classes instead.</div>`
+      },
+      {
+        title: 'OOP & Design Principles',
+        tag: 'Core OOP',
+        body: `<h3>SOLID Principles</h3>
+<ul>
+<li><strong>S</strong> — Single Responsibility: one class, one reason to change</li>
+<li><strong>O</strong> — Open/Closed: open for extension, closed for modification</li>
+<li><strong>L</strong> — Liskov Substitution: subclass must be replaceable for parent</li>
+<li><strong>I</strong> — Interface Segregation: don't force unneeded method implementations</li>
+<li><strong>D</strong> — Dependency Inversion: depend on abstractions, not concretions</li>
+</ul>
+<h4>Common Design Patterns</h4>
+<pre>// Singleton (thread-safe)
+public class Config {
+  private static volatile Config instance;
+  private Config() {}
+  public static Config getInstance() {
+    if (instance == null) {
+      synchronized(Config.class) {
+        if (instance == null) instance = new Config();
+      }
+    }
+    return instance;
+  }
+}
+
+// Strategy Pattern
+interface SortStrategy { void sort(int[] arr); }
+class BubbleSort implements SortStrategy { ... }
+class QuickSort implements SortStrategy { ... }
+
+class Sorter {
+  private SortStrategy strategy;
+  void setStrategy(SortStrategy s) { strategy = s; }
+  void sort(int[] arr) { strategy.sort(arr); }
+}</pre>`
+      },
+      {
+        title: 'JVM Memory & Garbage Collection',
+        tag: 'JVM',
+        body: `<h3>JVM Memory Areas</h3>
+<ul>
+<li><strong>Heap</strong>: objects, shared across threads, GC managed</li>
+<li><strong>Stack</strong>: method frames, local vars, references — per thread</li>
+<li><strong>Metaspace</strong>: class metadata (replaced PermGen in Java 8)</li>
+<li><strong>Code Cache</strong>: JIT compiled native code</li>
+</ul>
+<h4>Heap Generations</h4>
+<pre>Young Gen (Eden + S0 + S1) → Minor GC (fast)
+Old Gen (Tenured) → Major GC (slow, Stop-the-World)
+Metaspace → Full GC (class unloading)</pre>
+<h4>GC Algorithms</h4>
+<ul>
+<li><strong>G1GC</strong> (default Java 9+): region-based, predictable pause times</li>
+<li><strong>ZGC</strong>: ultra-low pause (< 1ms), Java 15+ production</li>
+<li><strong>Parallel GC</strong>: throughput-focused, multiple GC threads</li>
+</ul>
+<div class="tip">Use -Xms (initial heap) and -Xmx (max heap). Set both equal in production to avoid resizing.</div>`
+      }
+    ]
+  },
+  spring: {
+    label: 'Spring Boot', icon: '🌿', color: '#6db33f',
+    cards: [
+      {
+        title: 'Dependency Injection & IoC',
+        tag: 'Core',
+        body: `<h3>IoC Container</h3>
+<p>Spring manages bean lifecycle. You declare what you need; Spring wires it.</p>
+<h4>Injection Types</h4>
+<pre>// ✅ Constructor Injection (preferred)
+@Service
+public class OrderService {
+  private final PaymentService payment;
+  private final InventoryService inventory;
+
+  public OrderService(PaymentService p, InventoryService i) {
+    this.payment = p;
+    this.inventory = i;
+  }
+}
+// Benefits: immutable, testable, no null surprises</pre>
+<h4>Bean Scopes</h4>
+<ul>
+<li><code>singleton</code>: ONE instance per context (default)</li>
+<li><code>prototype</code>: new instance per injection point</li>
+<li><code>request</code>: one per HTTP request (web)</li>
+<li><code>session</code>: one per HTTP session (web)</li>
+</ul>
+<div class="tip">Prefer constructor injection. Field injection (@Autowired on field) makes testing harder and hides dependencies.</div>`
+      },
+      {
+        title: 'Spring Data JPA & Hibernate',
+        tag: 'Persistence',
+        body: `<h4>Repository Methods</h4>
+<pre>@Repository
+public interface UserRepository extends JpaRepository&lt;User, Long&gt; {
+  // Derived query (auto-implemented)
+  Optional&lt;User&gt; findByEmailAndActiveTrue(String email);
+  List&lt;User&gt; findByRoleOrderBySalaryDesc(String role);
+
+  // JPQL
+  @Query("SELECT u FROM User u WHERE u.dept = :dept AND u.salary > :min")
+  List&lt;User&gt; findHighEarners(@Param("dept") String dept,
+                              @Param("min") double min);
+}</pre>
+<h4>N+1 Problem → Fix</h4>
+<pre>// ❌ BAD: N+1 queries (1 for orders + N for each items)
+List&lt;Order&gt; orders = orderRepo.findAll();
+orders.forEach(o -> o.getItems().size()); // lazy load triggers N times!
+
+// ✅ FIX: JOIN FETCH
+@Query("SELECT DISTINCT o FROM Order o JOIN FETCH o.items")
+List&lt;Order&gt; findAllWithItems();</pre>
+<h4>@Transactional Propagation</h4>
+<ul>
+<li><code>REQUIRED</code>: join existing tx OR create new (default)</li>
+<li><code>REQUIRES_NEW</code>: always new tx, suspend existing</li>
+<li><code>NESTED</code>: savepoint within outer tx</li>
+</ul>
+<div class="warn">@Transactional only works on public methods called from OUTSIDE the class (Spring proxy limitation).</div>`
+      },
+      {
+        title: 'Spring Security & JWT',
+        tag: 'Security',
+        body: `<h3>JWT Authentication Flow</h3>
+<pre>1. POST /auth/login {email, password}
+2. Server validates → generates JWT
+   {header}.{payload}.{signature}
+3. Client stores token (memory > localStorage)
+4. Each request: Authorization: Bearer {token}
+5. Filter extracts + validates token → sets SecurityContext</pre>
+<h4>Security Filter Chain</h4>
+<pre>@Configuration
+public class SecurityConfig {
+  @Bean
+  public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    return http
+      .csrf(csrf -> csrf.disable())
+      .sessionManagement(s -> s.sessionCreationPolicy(STATELESS))
+      .authorizeHttpRequests(auth -> auth
+        .requestMatchers("/auth/**").permitAll()
+        .requestMatchers("/admin/**").hasRole("ADMIN")
+        .anyRequest().authenticated())
+      .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class)
+      .build();
+  }
+}</pre>
+<h4>Method Security</h4>
+<pre>@PreAuthorize("hasRole('ADMIN') or #userId == authentication.principal.id")
+public User getUser(Long userId) { ... }</pre>`
+      },
+      {
+        title: 'Microservices Patterns',
+        tag: 'Architecture',
+        body: `<h3>Key Patterns for Sr. Interviews</h3>
+<h4>Circuit Breaker (Resilience4j)</h4>
+<pre>@CircuitBreaker(name = "paymentService", fallbackMethod = "payFallback")
+@Retry(name = "paymentService")
+public PaymentResponse processPayment(PaymentRequest req) {
+  return paymentClient.pay(req);
+}
+
+public PaymentResponse payFallback(PaymentRequest req, Exception ex) {
+  return PaymentResponse.queued(req.getId()); // degrade gracefully
+}</pre>
+<h4>Service Discovery (Eureka)</h4>
+<pre>// Feign Client — declarative HTTP
+@FeignClient(name = "order-service")
+public interface OrderClient {
+  @GetMapping("/api/orders/{id}")
+  Order getOrder(@PathVariable Long id);
+}</pre>
+<h4>Saga Pattern</h4>
+<ul>
+<li><strong>Choreography</strong>: each service reacts to events (Kafka), no central coordinator</li>
+<li><strong>Orchestration</strong>: saga orchestrator calls each service in sequence</li>
+</ul>
+<div class="tip">For Sr. interviews: always discuss how you handle distributed transaction failures — compensating transactions.</div>`
+      }
+    ]
+  },
+  react: {
+    label: 'React', icon: '⚛', color: '#61dafb',
+    cards: [
+      {
+        title: 'React Hooks Deep Dive',
+        tag: 'Hooks',
+        body: `<h4>useState — Async Updates</h4>
+<pre>// ❌ Stale closure bug
+const [count, setCount] = useState(0);
+setCount(count + 1); // count may be stale in async context
+
+// ✅ Functional update (always correct)
+setCount(prev => prev + 1);</pre>
+<h4>useEffect Patterns</h4>
+<pre>// Run once on mount
+useEffect(() => { fetchData(); }, []);
+
+// Run when dep changes + cleanup
+useEffect(() => {
+  const sub = subscribe(userId);
+  return () => sub.unsubscribe(); // CLEANUP
+}, [userId]);
+
+// Run on every render (rarely intended!)
+useEffect(() => { ... }); // no array</pre>
+<h4>useCallback vs useMemo</h4>
+<pre>// useMemo → memoize computed VALUE
+const expensiveSorted = useMemo(
+  () => items.sort((a,b) => a.price - b.price),
+  [items]
+);
+
+// useCallback → memoize FUNCTION reference
+// (needed to prevent child re-renders with React.memo)
+const handleAdd = useCallback((item) => {
+  dispatch({ type: 'ADD', payload: item });
+}, [dispatch]);</pre>
+<div class="tip">Don't over-memoize. Profile first. Memoization has its own cost.</div>`
+      },
+      {
+        title: 'State Management',
+        tag: 'State',
+        body: `<h3>When to Use What</h3>
+<ul>
+<li><strong>useState</strong>: local component state</li>
+<li><strong>useContext</strong>: shared state, infrequent updates (theme, auth)</li>
+<li><strong>useReducer</strong>: complex state logic with multiple sub-values</li>
+<li><strong>Redux Toolkit</strong>: global shared state, large app</li>
+<li><strong>React Query</strong>: server state (caching, sync, stale)</li>
+</ul>
+<h4>Redux Toolkit (Modern Redux)</h4>
+<pre>const cartSlice = createSlice({
+  name: 'cart',
+  initialState: { items: [], total: 0 },
+  reducers: {
+    addItem: (state, action) => {
+      state.items.push(action.payload); // Immer allows mutation!
+      state.total += action.payload.price;
+    },
+    removeItem: (state, action) => {
+      state.items = state.items.filter(i => i.id !== action.payload);
+    }
+  }
+});
+export const { addItem, removeItem } = cartSlice.actions;</pre>
+<h4>React Query</h4>
+<pre>const { data, isLoading, error } = useQuery({
+  queryKey: ['user', userId],
+  queryFn: () => fetchUser(userId),
+  staleTime: 5 * 60 * 1000, // 5 min cache
+});</pre>`
+      },
+      {
+        title: 'Performance Optimization',
+        tag: 'Performance',
+        body: `<h3>Re-render Prevention</h3>
+<pre>// React.memo — skip re-render if props shallow-equal
+const ExpensiveList = React.memo(({ items, onSelect }) => {
+  return items.map(item => (
+    &lt;Item key={item.id} item={item} onSelect={onSelect} /&gt;
+  ));
+});
+
+// MUST pair with useCallback for function props
+const handleSelect = useCallback((id) => selectItem(id), []);</pre>
+<h4>React 18 Concurrent Features</h4>
+<pre>// useTransition — non-blocking state update
+const [isPending, startTransition] = useTransition();
+const handleSearch = (q) => {
+  setQuery(q);                          // urgent: update input
+  startTransition(() => setResults(q)); // non-urgent: filter list
+};
+
+// useDeferredValue — defer expensive computation
+const deferredSearch = useDeferredValue(searchTerm);</pre>
+<h4>Code Splitting</h4>
+<pre>const Dashboard = React.lazy(() => import('./Dashboard'));
+const Analytics = React.lazy(() => import('./Analytics'));
+
+&lt;Suspense fallback={&lt;Skeleton /&gt;}&gt;
+  &lt;Dashboard /&gt;
+&lt;/Suspense&gt;</pre>
+<div class="tip">Use Chrome DevTools Profiler to find actual re-render causes before optimizing.</div>`
+      }
+    ]
+  },
+  node: {
+    label: 'Node.js', icon: '🟢', color: '#68a063',
+    cards: [
+      {
+        title: 'Event Loop & Async',
+        tag: 'Core Internals',
+        body: `<h3>Event Loop Phases (in order)</h3>
+<pre>1. timers       → setTimeout, setInterval callbacks
+2. pending I/O  → I/O callbacks deferred from prev cycle
+3. idle/prepare → internal
+4. poll         → fetch new I/O events (blocking wait)
+5. check        → setImmediate callbacks
+6. close        → close event callbacks</pre>
+<h4>Microtask Queue (runs between EVERY phase)</h4>
+<pre>console.log('1');
+setTimeout(() => console.log('4'), 0);     // timers phase
+Promise.resolve().then(() => console.log('3')); // microtask
+setImmediate(() => console.log('5'));      // check phase
+console.log('2');
+// Output: 1, 2, 3, 4, 5</pre>
+<h4>Why Node is Fast for I/O</h4>
+<ul>
+<li>Single-threaded JS, but libuv uses thread pool (4 threads default) for blocking I/O</li>
+<li>While waiting for I/O, event loop handles other requests</li>
+<li>Never block the event loop: avoid sync fs, crypto, heavy computation</li>
+</ul>
+<div class="warn">CPU-intensive tasks block the event loop. Use worker_threads or child_process for compute.</div>`
+      },
+      {
+        title: 'Express Middleware & Patterns',
+        tag: 'Express',
+        body: `<h4>Middleware Pipeline</h4>
+<pre>app.use(helmet());           // security headers
+app.use(cors(corsOptions));  // CORS
+app.use(express.json());     // body parsing
+
+// Route-specific middleware
+app.get('/api/users', authenticate, authorize('admin'), async (req, res) => {
+  const users = await User.findAll();
+  res.json(users);
+});
+
+// Error-handling middleware (4 args!)
+app.use((err, req, res, next) => {
+  console.error(err.stack);
+  res.status(err.status || 500).json({ error: err.message });
+});</pre>
+<h4>JWT Auth Middleware</h4>
+<pre>const authenticate = async (req, res, next) => {
+  const token = req.headers.authorization?.split(' ')[1];
+  if (!token) return res.status(401).json({ error: 'Unauthorized' });
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    req.user = payload;
+    next();
+  } catch {
+    res.status(401).json({ error: 'Invalid token' });
+  }
+};</pre>
+<h4>Async Error Handling</h4>
+<pre>// Wrapper to avoid try-catch in every route
+const asyncHandler = (fn) => (req, res, next) =>
+  Promise.resolve(fn(req, res, next)).catch(next);</pre>`
+      }
+    ]
+  },
+  sql: {
+    label: 'SQL', icon: '🗄', color: '#00aeff',
+    cards: [
+      {
+        title: 'Window Functions',
+        tag: 'Advanced SQL',
+        body: `<h4>Syntax Structure</h4>
+<pre>function() OVER (
+  PARTITION BY column    -- reset per group
+  ORDER BY column        -- order within partition
+  ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+)</pre>
+<h4>Ranking Functions</h4>
+<pre>SELECT name, dept, salary,
+  ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) as row_num,
+  RANK()       OVER (PARTITION BY dept ORDER BY salary DESC) as rank,
+  DENSE_RANK() OVER (PARTITION BY dept ORDER BY salary DESC) as d_rank
+FROM employees;
+-- ROW_NUMBER: 1,2,3,4 (unique)
+-- RANK:       1,1,3,4 (gaps after ties)
+-- DENSE_RANK: 1,1,2,3 (no gaps)</pre>
+<h4>Classic Interview Query: Top Earner Per Dept</h4>
+<pre>SELECT name, dept, salary FROM (
+  SELECT name, dept, salary,
+    ROW_NUMBER() OVER (PARTITION BY dept ORDER BY salary DESC) rn
+  FROM employees
+) t WHERE rn = 1;</pre>
+<h4>LAG / LEAD — Compare with Adjacent Rows</h4>
+<pre>SELECT date, revenue,
+  LAG(revenue, 1) OVER (ORDER BY date) AS prev_day,
+  revenue - LAG(revenue,1) OVER (ORDER BY date) AS growth
+FROM daily_sales;</pre>`
+      },
+      {
+        title: 'Indexing & Query Optimization',
+        tag: 'Performance',
+        body: `<h3>Index Types</h3>
+<ul>
+<li><strong>B-Tree</strong>: default, good for =, >, <, BETWEEN, LIKE 'abc%'</li>
+<li><strong>Hash</strong>: only = comparisons (PostgreSQL)</li>
+<li><strong>Composite</strong>: multiple columns — column ORDER matters</li>
+<li><strong>Covering</strong>: all query columns in index (no table lookup)</li>
+<li><strong>Partial</strong>: index subset of rows (WHERE active = true)</li>
+</ul>
+<h4>Composite Index Rule</h4>
+<pre>CREATE INDEX idx ON orders (user_id, status, created_at);
+-- ✅ Uses index: WHERE user_id = 1 AND status = 'paid'
+-- ✅ Uses index: WHERE user_id = 1
+-- ❌ Skips index: WHERE status = 'paid' (skipped leftmost)</pre>
+<h4>EXPLAIN ANALYZE (PostgreSQL)</h4>
+<pre>EXPLAIN ANALYZE SELECT * FROM orders
+WHERE user_id = 123 AND status = 'pending';
+-- Look for: Seq Scan (bad on large tables) vs Index Scan (good)
+-- Cost = (startup..total), rows = estimated</pre>
+<h4>Isolation Levels</h4>
+<ul>
+<li><strong>READ COMMITTED</strong>: no dirty reads (PostgreSQL default)</li>
+<li><strong>REPEATABLE READ</strong>: no non-repeatable reads</li>
+<li><strong>SERIALIZABLE</strong>: no phantom reads, full isolation (slowest)</li>
+</ul>`
+      }
+    ]
+  },
+  nosql: {
+    label: 'NoSQL', icon: '🍃', color: '#4db33d',
+    cards: [
+      {
+        title: 'MongoDB Aggregation Pipeline',
+        tag: 'MongoDB',
+        body: `<h4>Pipeline Stages</h4>
+<pre>db.orders.aggregate([
+  // Stage 1: filter
+  { $match: { status: "completed", date: { $gte: ISODate("2024-01-01") } } },
+
+  // Stage 2: join (like SQL LEFT JOIN)
+  { $lookup: {
+    from: "users",
+    localField: "userId",
+    foreignField: "_id",
+    as: "user"
+  }},
+  { $unwind: "$user" },
+
+  // Stage 3: group + aggregate
+  { $group: {
+    _id: "$user.department",
+    totalRevenue: { $sum: "$amount" },
+    orderCount: { $count: {} },
+    avgOrder: { $avg: "$amount" }
+  }},
+
+  // Stage 4: sort & limit
+  { $sort: { totalRevenue: -1 } },
+  { $limit: 10 }
+]);</pre>
+<h4>Embedding vs Referencing</h4>
+<ul>
+<li><strong>Embed</strong> when: data is accessed together, 1:few relationship, child doesn't exist alone</li>
+<li><strong>Reference</strong> when: data is large, 1:many (unbounded), shared across documents</li>
+</ul>`
+      },
+      {
+        title: 'Redis Patterns',
+        tag: 'Redis',
+        body: `<h3>Data Structures & Use Cases</h3>
+<ul>
+<li><code>String</code>: sessions, counters, cache values</li>
+<li><code>Hash</code>: user objects, partial updates</li>
+<li><code>Sorted Set</code>: leaderboards, rate limiting with timestamps</li>
+<li><code>List</code>: message queues, activity feeds</li>
+<li><code>Set</code>: unique visitors, tag systems</li>
+</ul>
+<h4>Caching Pattern (Cache-Aside)</h4>
+<pre>async getUser(id) {
+  const cached = await redis.get('user:' + id);
+  if (cached) return JSON.parse(cached);
+
+  const user = await db.users.findById(id);
+  await redis.setex('user:' + id, 3600, JSON.stringify(user)); // TTL 1hr
+  return user;
+}
+
+// Invalidate on update
+async updateUser(id, data) {
+  await db.users.update(id, data);
+  await redis.del('user:' + id);
+}</pre>
+<h4>Distributed Lock</h4>
+<pre>// SETNX = SET if Not eXists
+const locked = await redis.set('lock:payment:123', '1',
+  'NX', 'EX', 30); // NX = only if not exists, EX = 30s TTL
+if (!locked) throw new Error('Already processing');</pre>`
+      }
+    ]
+  },
+  kafka: {
+    label: 'Kafka', icon: '📨', color: '#9ca3af',
+    cards: [
+      {
+        title: 'Kafka Architecture',
+        tag: 'Core Concepts',
+        body: `<h3>Core Components</h3>
+<ul>
+<li><strong>Broker</strong>: Kafka server that stores messages</li>
+<li><strong>Topic</strong>: named feed / category of messages</li>
+<li><strong>Partition</strong>: ordered immutable log, unit of parallelism</li>
+<li><strong>Offset</strong>: unique sequential ID of message in partition</li>
+<li><strong>Consumer Group</strong>: each partition → exactly one consumer in group</li>
+</ul>
+<h4>Message Flow</h4>
+<pre>Producer → Topic (Partition 0, 1, 2) → Consumer Group
+                                          ├── Consumer A → Partition 0
+                                          ├── Consumer B → Partition 1
+                                          └── Consumer C → Partition 2</pre>
+<h4>Delivery Guarantees</h4>
+<ul>
+<li><strong>At-most-once</strong>: acks=0, no retry — may lose messages</li>
+<li><strong>At-least-once</strong>: acks=all, retry — may duplicate</li>
+<li><strong>Exactly-once</strong>: idempotent producer + transactions</li>
+</ul>
+<div class="tip">Messages with same key always go to same partition → ordering guaranteed per key.</div>`
+      },
+      {
+        title: 'Spring Kafka & Patterns',
+        tag: 'Spring Integration',
+        body: `<h4>Producer</h4>
+<pre>@Service
+public class OrderEventProducer {
+  @Autowired private KafkaTemplate&lt;String, OrderEvent&gt; kafkaTemplate;
+
+  public void publishOrder(Order order) {
+    kafkaTemplate.send("orders", order.getId().toString(),
+      new OrderEvent(order));
+  }
+}</pre>
+<h4>Consumer</h4>
+<pre>@KafkaListener(topics = "orders", groupId = "inventory-group")
+public void handleOrder(OrderEvent event,
+                        @Header(KafkaHeaders.RECEIVED_PARTITION) int partition,
+                        Acknowledgment ack) {
+  try {
+    inventoryService.reserve(event);
+    ack.acknowledge(); // manual commit
+  } catch (Exception e) {
+    // Will be retried, then → Dead Letter Topic
+    throw e;
+  }
+}</pre>
+<h4>Event-Driven Patterns</h4>
+<ul>
+<li><strong>Outbox Pattern</strong>: save event to DB + publish atomically (avoid dual-write)</li>
+<li><strong>Saga (Choreography)</strong>: each service reacts to events, publishes next event</li>
+<li><strong>CQRS</strong>: write model publishes events, read model consumes and builds views</li>
+</ul>`
+      }
+    ]
+  },
+  system: {
+    label: 'System Design', icon: '🏗', color: '#a78bfa',
+    cards: [
+      {
+        title: 'SD Interview Framework',
+        tag: 'Must Know',
+        body: `<h3>The 4-Step Template (45 min)</h3>
+<ul>
+<li><strong>Step 1 — Clarify (5 min)</strong>: users, scale, features, constraints</li>
+<li><strong>Step 2 — High Level (10 min)</strong>: APIs + component diagram</li>
+<li><strong>Step 3 — Deep Dive (20 min)</strong>: DB schema, caching, queue, CDN</li>
+<li><strong>Step 4 — Bottlenecks (10 min)</strong>: scaling, SPOF, monitoring</li>
+</ul>
+<h4>NFR Checklist — Always Cover</h4>
+<ul>
+<li>Availability: 99.9% = 8.7h/yr, 99.99% = 52 min/yr downtime</li>
+<li>Latency: P99 target (e.g., < 100ms read, < 500ms write)</li>
+<li>Throughput: QPS estimate</li>
+<li>Durability, Consistency (eventual vs strong), CAP trade-off</li>
+</ul>
+<h4>Back-of-Envelope Template</h4>
+<pre>Users: 100M total, 10M DAU
+Requests: 10M × 10 req/day = 100M/day ÷ 86400 ≈ 1150 QPS
+Peak: × 2-3 = ~3000 QPS
+Storage: 1150 QPS × 1KB = 1.15 MB/s = ~100 GB/day</pre>`
+      },
+      {
+        title: 'Caching & Database Scaling',
+        tag: 'Scalability',
+        body: `<h4>Cache Strategies</h4>
+<ul>
+<li><strong>Cache-Aside</strong>: app checks cache → miss → load DB → populate cache (most common)</li>
+<li><strong>Write-Through</strong>: write cache + DB together (consistent, write penalty)</li>
+<li><strong>Write-Behind</strong>: write cache → async flush to DB (fast writes, risk data loss)</li>
+</ul>
+<h4>Database Scaling Path</h4>
+<pre>1. Vertical scale (bigger machine) → limits
+2. Read replicas → separate read/write traffic
+3. Connection pooling (PgBouncer)
+4. Caching (Redis) → reduce DB load
+5. Horizontal sharding → partition data by key
+6. Consider NoSQL if schema flexibility needed</pre>
+<h4>Consistent Hashing</h4>
+<pre>// Virtual ring — hash(key) → find next server clockwise
+// Adding/removing server: only adjacent keys re-mapped (not all)
+// Use virtual nodes (100-200 per server) for even distribution</pre>
+<h4>CAP Theorem</h4>
+<ul>
+<li><strong>CP</strong>: MongoDB, HBase, ZooKeeper</li>
+<li><strong>AP</strong>: Cassandra, CouchDB, DynamoDB</li>
+<li>All sacrifice partition tolerance = not viable in distributed systems</li>
+</ul>`
+      },
+      {
+        title: 'Messaging & Event-Driven',
+        tag: 'Architecture',
+        body: `<h4>When to Use Kafka vs REST</h4>
+<ul>
+<li><strong>REST (sync)</strong>: need immediate response, simple CRUD, low throughput</li>
+<li><strong>Kafka (async)</strong>: high throughput, decouple services, event sourcing, audit trail</li>
+</ul>
+<h4>Notification System Design</h4>
+<pre>User Action
+    ↓
+Notification Service
+    ↓ (Kafka topics per channel)
+┌── Email Worker ──→ AWS SES
+├── Push Worker  ──→ FCM / APNs
+└── SMS Worker   ──→ Twilio
+
+Each worker: retry + exponential backoff + DLT</pre>
+<h4>URL Shortener Design</h4>
+<pre>POST /shorten {longUrl} → {shortCode}
+GET /{shortCode} → 301 redirect
+
+shortCode = Base62(autoIncrementId) // 7 chars = 62^7 = 3.5T URLs
+Cache top 20% codes in Redis (80% of traffic)
+Async analytics via Kafka (don't block redirect)</pre>`
+      }
+    ]
+  },
+  dsa: {
+    label: 'DSA', icon: '🧩', color: '#f472b6',
+    cards: [
+      {
+        title: 'Patterns Cheat Sheet',
+        tag: 'Must Know Patterns',
+        body: `<h4>Two Pointers</h4>
+<pre>// Use when: sorted array, find pairs, palindrome
+let l = 0, r = arr.length - 1;
+while (l < r) {
+  if (arr[l] + arr[r] === target) return [l, r];
+  else if (arr[l] + arr[r] < target) l++;
+  else r--;
+}</pre>
+<h4>Sliding Window</h4>
+<pre>// Use when: subarray/substring with constraint
+let max = 0, sum = 0, l = 0;
+for (let r = 0; r < arr.length; r++) {
+  sum += arr[r];
+  while (sum > k) sum -= arr[l++];
+  max = Math.max(max, r - l + 1);
+}</pre>
+<h4>BFS Template (Graph/Tree)</h4>
+<pre>const queue = [start];
+const visited = new Set([start]);
+while (queue.length) {
+  const node = queue.shift();
+  for (const neighbor of graph[node]) {
+    if (!visited.has(neighbor)) {
+      visited.add(neighbor);
+      queue.push(neighbor);
+    }
+  }
+}</pre>
+<h4>DP Template</h4>
+<pre>// Bottom-up (usually better)
+const dp = new Array(n + 1).fill(0);
+dp[0] = base_case;
+for (let i = 1; i <= n; i++) {
+  dp[i] = Math.max(dp[i-1], dp[i-2] + arr[i]);
+}</pre>`
+      },
+      {
+        title: 'Time & Space Complexity',
+        tag: 'Big O',
+        body: `<h3>Common Complexities</h3>
+<ul>
+<li>O(1): HashMap get/put, array index access</li>
+<li>O(log n): binary search, balanced BST ops</li>
+<li>O(n): single loop, linear search</li>
+<li>O(n log n): merge sort, heap sort, TreeMap ops</li>
+<li>O(n²): nested loops, bubble sort</li>
+<li>O(2ⁿ): recursive fibonacci, subsets</li>
+</ul>
+<h4>Space Complexity</h4>
+<ul>
+<li>Recursion depth = O(n) stack space</li>
+<li>BFS queue = O(width of tree)</li>
+<li>DFS stack = O(height of tree)</li>
+<li>DP table = O(n) or O(n×m)</li>
+</ul>
+<h4>Data Structure Operations</h4>
+<pre>            Access  Search  Insert  Delete
+Array:       O(1)   O(n)    O(n)    O(n)
+LinkedList:  O(n)   O(n)    O(1)    O(1)
+HashMap:     O(1)   O(1)    O(1)    O(1)
+BST:       O(logn) O(logn) O(logn) O(logn)
+Heap (get min): O(1), insert/delete: O(log n)</pre>`
+      }
+    ]
+  }
+};
+
+// ═══════════════════════════════════════════════
+// QUIZ DATA
+// ═══════════════════════════════════════════════
+const QUIZ_TOPICS = [
+  {
+    key: 'java', label: 'Java Core', icon: '☕', color: '#f89820',
+    questions: [
+      {
+        q: 'What happens when two HashMap keys have the same hashCode()?',
+        diff: 'med',
+        options: ['A collision occurs and the second key overwrites the first','Both entries are stored in the same bucket using chaining','An exception is thrown','The key is rejected and not stored'],
+        answer: 1,
+        explanation: 'HashMap handles collisions via chaining — both entries coexist in the same bucket linked together (linked list in Java 7-, or tree in Java 8+ when >8 entries). equals() is then used to differentiate them.'
+      },
+      {
+        q: 'What is the difference between volatile and AtomicInteger in Java?',
+        diff: 'hard',
+        options: ['They are identical in behavior','volatile guarantees visibility; AtomicInteger guarantees both visibility AND atomicity (compound operations)','AtomicInteger is slower and should be avoided','volatile is for objects; AtomicInteger is only for primitives'],
+        answer: 1,
+        explanation: 'volatile ensures all threads see the latest value (visibility), but i++ is not atomic (read-modify-write = 3 ops). AtomicInteger.incrementAndGet() uses CAS (Compare-And-Swap) making it atomic without locks.'
+      },
+      {
+        q: 'Which Stream operation triggers actual execution of the pipeline?',
+        diff: 'easy',
+        options: ['filter()','map()','collect()','sorted()'],
+        answer: 2,
+        explanation: 'Streams are lazy. Intermediate operations (filter, map, sorted) are not executed until a terminal operation like collect(), forEach(), count(), or findFirst() is called.'
+      },
+      {
+        q: 'What does the @Transactional annotation\'s REQUIRES_NEW propagation do?',
+        diff: 'hard',
+        options: ['Joins an existing transaction if one exists','Creates a new transaction, suspending any existing transaction','Throws exception if no transaction exists','Is the default propagation type'],
+        answer: 1,
+        explanation: 'REQUIRES_NEW always creates a new transaction, suspending the current one if it exists. REQUIRED (default) joins existing or creates new. Use REQUIRES_NEW when you need the inner transaction to commit/rollback independently.'
+      },
+      {
+        q: 'Which collection should you use for a thread-safe, high-concurrency key-value store in Java?',
+        diff: 'med',
+        options: ['HashMap','Hashtable','Collections.synchronizedMap(new HashMap())','ConcurrentHashMap'],
+        answer: 3,
+        explanation: 'ConcurrentHashMap uses segment-level locking (Java 7) or per-bucket CAS + synchronized (Java 8+), allowing much higher concurrency than Hashtable (which locks the entire map) or synchronizedMap.'
+      },
+      {
+        q: 'What is the output order: console.log(1), setTimeout(cb,0), Promise.resolve().then(cb2), console.log(2)?',
+        diff: 'hard',
+        options: ['1, 2, setTimeout, Promise','1, 2, Promise, setTimeout','1, Promise, 2, setTimeout','All in order: 1, 2, Promise, setTimeout'],
+        answer: 3,
+        explanation: '1 and 2 run synchronously first. Then microtasks (Promise.then) run before macrotasks (setTimeout). Output: 1 → 2 → Promise callback → setTimeout callback.'
+      }
+    ]
+  },
+  {
+    key: 'spring', label: 'Spring Boot', icon: '🌿', color: '#6db33f',
+    questions: [
+      {
+        q: 'Why is constructor injection preferred over field injection in Spring?',
+        diff: 'med',
+        options: ['It has better performance at runtime','It makes dependencies explicit, supports immutability, and makes unit testing without Spring context easier','Spring recommends field injection for large projects','Constructor injection only works with @Autowired'],
+        answer: 1,
+        explanation: 'Constructor injection: (1) makes required dependencies visible in the API, (2) allows final fields (immutability), (3) lets you instantiate the class in tests without a Spring context. Field injection hides dependencies and requires reflection to inject in tests.'
+      },
+      {
+        q: 'What is the N+1 problem in JPA/Hibernate?',
+        diff: 'med',
+        options: ['Running N queries to insert N+1 records','Loading a collection of N entities, then making 1 additional query per entity to load their associations','A performance issue where N threads compete for 1 database connection','Running the same query N+1 times due to caching bug'],
+        answer: 1,
+        explanation: 'N+1: 1 query for N parent entities, then N queries for each child collection (lazy loading triggered in a loop). Fix with JOIN FETCH, @EntityGraph, or @BatchSize to load in fewer queries.'
+      },
+      {
+        q: 'In Spring Security with JWT, which component validates the token on each request?',
+        diff: 'med',
+        options: ['@RestController','A custom OncePerRequestFilter added before UsernamePasswordAuthenticationFilter','The SessionManager','@Secured annotation'],
+        answer: 1,
+        explanation: 'A custom filter (extends OncePerRequestFilter) intercepts every request, extracts the JWT from Authorization header, validates signature and expiry, then sets the Authentication in SecurityContextHolder.'
+      },
+      {
+        q: 'What is the default bean scope in Spring?',
+        diff: 'easy',
+        options: ['prototype','request','session','singleton'],
+        answer: 3,
+        explanation: 'By default, all Spring beans are singletons — one instance per ApplicationContext. Prototype creates a new instance on every injection point. Other scopes (request, session) are web-specific.'
+      }
+    ]
+  },
+  {
+    key: 'react', label: 'React', icon: '⚛', color: '#61dafb',
+    questions: [
+      {
+        q: 'When should you use useCallback vs useMemo?',
+        diff: 'med',
+        options: ['They are interchangeable','useCallback memoizes a function reference; useMemo memoizes a computed value','useCallback is for class components; useMemo for functional','useMemo is always better than useCallback'],
+        answer: 1,
+        explanation: 'useCallback(fn, deps) returns the same function reference between renders. useMemo(fn, deps) returns the same computed value. useCallback is needed when passing callbacks to React.memo child components to prevent re-renders.'
+      },
+      {
+        q: 'What does the dependency array [] in useEffect mean?',
+        diff: 'easy',
+        options: ['Run the effect every render','Never run the effect','Run the effect only once after the first render (mount)','Run the effect only on unmount'],
+        answer: 2,
+        explanation: 'Empty array [] means: run this effect once after the initial render, then never again (like componentDidMount). No array = run after every render. Array with deps = run when any dep changes.'
+      },
+      {
+        q: 'What is the purpose of React.memo()?',
+        diff: 'med',
+        options: ['Memoize the return value of an expensive computation','Prevent a component from re-rendering if its props have not shallowly changed','Replace the need for useCallback','Create a pure class component'],
+        answer: 1,
+        explanation: 'React.memo() is a higher-order component that wraps a functional component and prevents re-rendering if the props haven\'t changed (shallow comparison). Pair with useCallback for stable function props.'
+      },
+      {
+        q: 'What React 18 feature lets you mark a state update as non-urgent?',
+        diff: 'hard',
+        options: ['useDeferred','usePriority','useTransition','useConcurrent'],
+        answer: 2,
+        explanation: 'useTransition returns [isPending, startTransition]. Wrapping a setState call in startTransition marks it as non-urgent — React can interrupt it to handle urgent updates (like typing), keeping the UI responsive.'
+      }
+    ]
+  },
+  {
+    key: 'sql', label: 'SQL', icon: '🗄', color: '#00aeff',
+    questions: [
+      {
+        q: 'What is the difference between RANK() and DENSE_RANK()?',
+        diff: 'med',
+        options: ['RANK is faster than DENSE_RANK','RANK leaves gaps after ties (1,1,3); DENSE_RANK does not (1,1,2)','DENSE_RANK leaves gaps; RANK does not','They are identical'],
+        answer: 1,
+        explanation: 'For values [100, 100, 80, 70]: RANK = 1,1,3,4 (gap after the tie). DENSE_RANK = 1,1,2,3 (no gap). ROW_NUMBER = 1,2,3,4 (always unique). Use DENSE_RANK for "find 2nd highest salary" type problems.'
+      },
+      {
+        q: 'Which isolation level prevents phantom reads?',
+        diff: 'hard',
+        options: ['READ UNCOMMITTED','READ COMMITTED','REPEATABLE READ','SERIALIZABLE'],
+        answer: 3,
+        explanation: 'Phantom reads = new rows appearing in re-executed range queries. SERIALIZABLE prevents all anomalies (dirty, non-repeatable, phantom reads) by running transactions serially. REPEATABLE READ prevents most but not phantom reads (depends on DB).'
+      },
+      {
+        q: 'Why is a composite index on (user_id, status) NOT used for: WHERE status = \'active\'?',
+        diff: 'hard',
+        options: ['Composite indexes never work with single columns','The query must use the leftmost column(s) of the index first','status must be the last column in the index','Index not used because status has low cardinality'],
+        answer: 1,
+        explanation: 'B-Tree composite indexes follow the leftmost prefix rule. The index on (user_id, status) can be used for WHERE user_id = X or WHERE user_id = X AND status = Y, but NOT WHERE status = Y alone because user_id is skipped.'
+      }
+    ]
+  },
+  {
+    key: 'kafka', label: 'Kafka', icon: '📨', color: '#9ca3af',
+    questions: [
+      {
+        q: 'How does Kafka guarantee message ordering?',
+        diff: 'med',
+        options: ['Kafka guarantees global ordering across all partitions','Ordering is guaranteed only within a single partition','All messages with same timestamp are ordered','Kafka uses sequence numbers for global ordering'],
+        answer: 1,
+        explanation: 'Kafka guarantees ordering within a partition only. Messages with the same key always go to the same partition (via key hashing), ensuring order per key. For global ordering, use a single partition (but this limits throughput).'
+      },
+      {
+        q: 'What is the "at-least-once" delivery guarantee in Kafka?',
+        diff: 'med',
+        options: ['Messages may be lost but never duplicated','Messages are delivered at least once; duplicates are possible','Messages are delivered exactly once with no duplicates','Messages may be lost AND duplicated'],
+        answer: 1,
+        explanation: 'At-least-once: producer retries on failure (acks=all + retries). If the broker saved the message but ack was lost, the producer retries → duplicate. Consumers must be idempotent to handle duplicates. For exactly-once: use idempotent producer + transactions.'
+      }
+    ]
+  },
+  {
+    key: 'system', label: 'System Design', icon: '🏗', color: '#a78bfa',
+    questions: [
+      {
+        q: 'What does 99.9% availability mean in terms of allowed downtime per year?',
+        diff: 'med',
+        options: ['About 1 hour','About 8.7 hours','About 1 day','About 87 hours'],
+        answer: 1,
+        explanation: '99.9% uptime = 0.1% downtime = 0.001 × 365 × 24 × 60 ≈ 8.76 hours/year. 99.99% (four nines) ≈ 52 minutes/year. 99.999% (five nines) ≈ 5 minutes/year.'
+      },
+      {
+        q: 'In CAP theorem, what does Cassandra sacrifice?',
+        diff: 'hard',
+        options: ['Availability','Partition Tolerance','Consistency','Nothing — it achieves all three'],
+        answer: 2,
+        explanation: 'Cassandra is AP (Available + Partition Tolerant). It sacrifices strong Consistency — under a network partition, it remains available but may return stale data. It offers tunable consistency (ONE, QUORUM, ALL) so you can adjust the trade-off per query.'
+      },
+      {
+        q: 'What is the purpose of consistent hashing in distributed systems?',
+        diff: 'hard',
+        options: ['To encrypt data consistently across servers','To minimize data movement when servers are added or removed from the cluster','To ensure all servers get the same amount of load','To hash passwords consistently'],
+        answer: 1,
+        explanation: 'With simple modulo hashing, adding/removing a server requires remapping almost all keys. Consistent hashing places servers on a ring — only the keys between the removed server and its predecessor need remapping (≈ K/N keys where K=keys, N=servers).'
+      }
+    ]
+  }
+];
+
+// ═══════════════════════════════════════════════
+// PLAN DATA (14 days)
+// ═══════════════════════════════════════════════
+const PLAN = [
+  {
+    day:1, title:'Java Core + Arrays',
+    blocks:[
+      {color:'#f89820',time:'Hour 1 · 0:00–1:00',title:'Java Core Concepts',items:['<strong>OOP:</strong> Encapsulation, Abstraction, Inheritance, Polymorphism','<strong>String pool:</strong> == vs equals(), intern()','<strong>final/finally/finalize:</strong> classic interview triplet','<strong>Wrapper classes + Autoboxing:</strong> Integer cache -128 to 127','<strong>Java Memory:</strong> Stack vs Heap, GC basics']},
+      {color:'#f89820',time:'Hour 2 · 1:00–2:00',title:'Collections Framework',items:['<strong>ArrayList vs LinkedList:</strong> internal structure, time complexity','<strong>HashMap internals:</strong> hashing, bucket, load factor, tree conversion','<strong>TreeMap vs LinkedHashMap:</strong> ordering guarantees','<strong>Comparable vs Comparator:</strong> write custom sort','<strong>PriorityQueue:</strong> min-heap default, custom comparator']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Arrays & Strings',items:['Two Sum <span class="lc-tag">LC 1</span>','Best Time to Buy/Sell Stock <span class="lc-tag">LC 121</span>','Longest Substring No Repeat <span class="lc-tag">LC 3</span>','Group Anagrams <span class="lc-tag">LC 49</span>','Subarray Sum = K <span class="lc-tag">LC 560</span>']}
+    ],
+    lc:[{name:'Two Sum',diff:'easy',topic:'HashMap'},{name:'Best Time to Buy/Sell Stock',diff:'easy',topic:'Array'},{name:'Longest Substring Without Repeating Characters',diff:'med',topic:'Sliding Window'},{name:'Group Anagrams',diff:'med',topic:'HashMap'},{name:'Subarray Sum Equals K',diff:'med',topic:'Prefix Sum'}]
+  },
+  {
+    day:2, title:'Java Advanced + LinkedList',
+    blocks:[
+      {color:'#f89820',time:'Hour 1 · 0:00–1:00',title:'Java 8+ Features',items:['<strong>Lambda syntax:</strong> (a,b) -> a+b','<strong>Stream API:</strong> map, filter, reduce, collect, flatMap','<strong>Optional:</strong> orElse, orElseGet, orElseThrow','<strong>Method references:</strong> Class::method, obj::method','<strong>Java 11–17:</strong> records, sealed classes, text blocks, var']},
+      {color:'#a78bfa',time:'Hour 2 · 1:00–2:00',title:'Multithreading & Concurrency',items:['<strong>Thread lifecycle:</strong> NEW, RUNNABLE, BLOCKED, WAITING, TERMINATED','<strong>synchronized:</strong> object lock vs class lock, deadlock','<strong>volatile:</strong> visibility guarantee, NOT atomicity','<strong>CompletableFuture:</strong> supplyAsync, thenApply, thenCombine','<strong>ConcurrentHashMap:</strong> segment-level CAS, thread-safe ops']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Linked List + Stack',items:['Reverse Linked List <span class="lc-tag">LC 206</span>','Linked List Cycle (Floyd\'s) <span class="lc-tag">LC 141</span>','Merge Two Sorted Lists <span class="lc-tag">LC 21</span>','Valid Parentheses <span class="lc-tag">LC 20</span>','LRU Cache <span class="lc-tag">LC 146 ⭐</span>']}
+    ],
+    lc:[{name:'Reverse Linked List',diff:'easy',topic:'LinkedList'},{name:'Linked List Cycle',diff:'easy',topic:'Two Pointers'},{name:'Merge Two Sorted Lists',diff:'easy',topic:'LinkedList'},{name:'Valid Parentheses',diff:'easy',topic:'Stack'},{name:'LRU Cache',diff:'med',topic:'HashMap+DLL'}]
+  },
+  {
+    day:3, title:'Spring Boot: REST + JPA',
+    blocks:[
+      {color:'#6db33f',time:'Hour 1 · 0:00–1:00',title:'Spring Core & IoC',items:['<strong>IoC Container:</strong> BeanFactory vs ApplicationContext','<strong>DI types:</strong> Constructor (preferred), Setter, Field','<strong>@Component, @Service, @Repository, @Controller</strong>','<strong>@Autowired, @Qualifier, @Primary</strong>','<strong>Bean Lifecycle:</strong> @PostConstruct, @PreDestroy','<strong>Profiles:</strong> @Profile, spring.profiles.active']},
+      {color:'#6db33f',time:'Hour 2 · 1:00–2:00',title:'Spring Data JPA',items:['<strong>JpaRepository:</strong> CRUD + derived query methods','<strong>@Query:</strong> JPQL and native SQL','<strong>Relationships:</strong> @OneToMany, @ManyToOne, fetch types','<strong>N+1 problem:</strong> fix with JOIN FETCH or @EntityGraph','<strong>@Transactional:</strong> propagation (REQUIRED, REQUIRES_NEW)']},
+      {color:'#6db33f',time:'Hour 3 · 2:00–3:00',title:'Build: CRUD REST API',items:['Build Employee CRUD with Spring Boot + H2','Add global exception handling: @ControllerAdvice','Add Bean Validation: @Valid, @NotNull, @Size','Test with Postman / curl','Review: application.yml configuration']}
+    ],
+    lc:[{name:'Maximum Depth of Binary Tree',diff:'easy',topic:'Tree DFS'},{name:'Invert Binary Tree',diff:'easy',topic:'Tree'},{name:'Binary Tree Level Order Traversal',diff:'med',topic:'BFS'}]
+  },
+  {
+    day:4, title:'Spring Security + Microservices',
+    blocks:[
+      {color:'#ef4444',time:'Hour 1 · 0:00–1:00',title:'Spring Security + JWT',items:['<strong>Filter chain:</strong> how requests flow through security','<strong>UserDetailsService + BCryptPasswordEncoder</strong>','<strong>JWT:</strong> generate on login, validate per request, stateless','<strong>@PreAuthorize:</strong> method-level security','<strong>CORS:</strong> CrossOrigin, WebMvcConfigurer','<strong>OAuth2:</strong> resource server, authorization code flow']},
+      {color:'#6db33f',time:'Hour 2 · 1:00–2:00',title:'Microservices with Spring Cloud',items:['<strong>Eureka:</strong> service discovery, registration','<strong>API Gateway:</strong> routing, auth, rate limiting','<strong>FeignClient:</strong> declarative HTTP between services','<strong>Circuit Breaker:</strong> Resilience4j @CircuitBreaker, @Retry','<strong>Saga pattern:</strong> choreography vs orchestration','<strong>@Transactional + distributed:</strong> compensating transactions']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Trees',items:['Validate BST <span class="lc-tag">LC 98</span>','Lowest Common Ancestor <span class="lc-tag">LC 235</span>','Binary Tree Right Side View <span class="lc-tag">LC 199</span>','Path Sum II <span class="lc-tag">LC 113</span>']}
+    ],
+    lc:[{name:'Validate Binary Search Tree',diff:'med',topic:'Tree'},{name:'Lowest Common Ancestor of BST',diff:'med',topic:'Tree'},{name:'Binary Tree Right Side View',diff:'med',topic:'BFS'}]
+  },
+  {
+    day:5, title:'SQL Deep Dive',
+    blocks:[
+      {color:'#00aeff',time:'Hour 1 · 0:00–1:00',title:'Advanced SQL Queries',items:['<strong>JOINs:</strong> INNER, LEFT, RIGHT, FULL OUTER, SELF','<strong>Window functions:</strong> ROW_NUMBER, RANK, DENSE_RANK, LAG, LEAD','<strong>CTEs:</strong> WITH clause, recursive CTEs','<strong>Subqueries:</strong> correlated vs non-correlated','<strong>UNION vs UNION ALL:</strong> deduplication cost']},
+      {color:'#00aeff',time:'Hour 2 · 1:00–2:00',title:'Indexing & Transactions',items:['<strong>B-Tree index internals:</strong> how the DB uses it','<strong>Composite index:</strong> leftmost prefix rule','<strong>EXPLAIN ANALYZE:</strong> read execution plans','<strong>ACID properties</strong> with real examples','<strong>Isolation levels:</strong> dirty read, phantom read, non-repeatable read','<strong>Normalization:</strong> 1NF–3NF, when to denormalize']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Heaps',items:['Kth Largest Element <span class="lc-tag">LC 215</span>','Top K Frequent Elements <span class="lc-tag">LC 347</span>','Find Median from Data Stream <span class="lc-tag">LC 295 ⭐</span>','Merge K Sorted Lists <span class="lc-tag">LC 23 ⭐</span>']}
+    ],
+    lc:[{name:'Kth Largest Element in Array',diff:'med',topic:'Heap'},{name:'Top K Frequent Elements',diff:'med',topic:'Heap'},{name:'Find Median from Data Stream',diff:'hard',topic:'Two Heaps'},{name:'Merge K Sorted Lists',diff:'hard',topic:'Heap'}]
+  },
+  {
+    day:6, title:'NoSQL — MongoDB + Redis',
+    blocks:[
+      {color:'#4db33d',time:'Hour 1 · 0:00–1:00',title:'MongoDB Deep Dive',items:['<strong>Document model:</strong> embedding vs referencing trade-offs','<strong>Aggregation pipeline:</strong> $match, $group, $lookup, $unwind','<strong>Indexes:</strong> single, compound, text, TTL, geospatial','<strong>Transactions:</strong> multi-document ACID (4.0+)','<strong>Replication:</strong> replica sets, primary/secondary, failover','<strong>Sharding:</strong> horizontal scaling, shard key selection']},
+      {color:'#ef4444',time:'Hour 2 · 1:00–2:00',title:'Redis Patterns',items:['<strong>Data structures:</strong> String, List, Hash, Set, Sorted Set, Streams','<strong>Cache-aside pattern:</strong> read/write implementation','<strong>Distributed lock:</strong> SETNX with TTL','<strong>Rate limiting:</strong> sliding window with sorted sets','<strong>Session storage:</strong> TTL-based expiry','<strong>Pub/Sub:</strong> real-time events']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Graphs',items:['Number of Islands <span class="lc-tag">LC 200</span>','Course Schedule (cycle detect) <span class="lc-tag">LC 207</span>','Rotting Oranges <span class="lc-tag">LC 994</span>','Longest Consecutive Sequence <span class="lc-tag">LC 128</span>']}
+    ],
+    lc:[{name:'Number of Islands',diff:'med',topic:'BFS/DFS'},{name:'Course Schedule',diff:'med',topic:'Topo Sort'},{name:'Rotting Oranges',diff:'med',topic:'BFS'},{name:'Longest Consecutive Sequence',diff:'med',topic:'HashSet'}]
+  },
+  {
+    day:7, title:'Week 1 Revision + Behavioral',
+    blocks:[
+      {color:'#22d3a0',time:'Hour 1 · 0:00–1:00',title:'Technical Rapid Revision',items:['Recite HashMap internals, String pool, GC from memory','Explain DI, bean scopes, JWT flow without notes','Write a window function query on paper','Explain CAP theorem with examples','Name Redis data structures + use case for each']},
+      {color:'#fb923c',time:'Hour 2 · 1:00–2:00',title:'Behavioral (STAR Method)',items:['<strong>STAR:</strong> Situation, Task, Action, Result','Prepare 5 stories: (1) Technical leadership, (2) Conflict resolution, (3) Delivered under pressure, (4) Mentored someone, (5) Failed & learned','Sr. SWE: "How do you handle tech debt?", "Influence without authority?"','Research: levels.fyi, Glassdoor for salary prep','Prepare 5 smart questions to ask the interviewer']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Binary Search + Mixed',items:['Binary Search <span class="lc-tag">LC 704</span>','Search in Rotated Array <span class="lc-tag">LC 33</span>','Climbing Stairs <span class="lc-tag">LC 70</span>','House Robber <span class="lc-tag">LC 198</span>']}
+    ],
+    lc:[{name:'Binary Search',diff:'easy',topic:'Binary Search'},{name:'Search in Rotated Sorted Array',diff:'med',topic:'Binary Search'},{name:'Climbing Stairs',diff:'easy',topic:'DP'},{name:'House Robber',diff:'med',topic:'DP'}]
+  },
+  {
+    day:8, title:'React Deep Dive',
+    blocks:[
+      {color:'#61dafb',time:'Hour 1 · 0:00–1:00',title:'React Hooks Mastery',items:['<strong>useState:</strong> functional updates, batching, async pitfalls','<strong>useEffect:</strong> dependency array rules, cleanup','<strong>useRef:</strong> DOM access vs mutable value storage','<strong>useCallback + useMemo:</strong> when to memoize','<strong>useContext:</strong> avoid prop drilling, when NOT to use','<strong>Custom hooks:</strong> useFetch, useDebounce, useLocalStorage']},
+      {color:'#61dafb',time:'Hour 2 · 1:00–2:00',title:'State Management + React 18',items:['<strong>Redux Toolkit:</strong> createSlice, createAsyncThunk, RTK Query','<strong>React Query:</strong> server state, caching, stale-while-revalidate','<strong>useTransition:</strong> non-urgent state updates','<strong>useDeferredValue:</strong> defer expensive rendering','<strong>Code splitting:</strong> React.lazy + Suspense','<strong>Error Boundaries:</strong> graceful error handling']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Dynamic Programming',items:['Coin Change <span class="lc-tag">LC 322</span>','Longest Common Subsequence <span class="lc-tag">LC 1143</span>','Jump Game <span class="lc-tag">LC 55</span>','Unique Paths <span class="lc-tag">LC 62</span>']}
+    ],
+    lc:[{name:'Coin Change',diff:'med',topic:'DP'},{name:'Longest Common Subsequence',diff:'med',topic:'DP'},{name:'Jump Game',diff:'med',topic:'Greedy'},{name:'Unique Paths',diff:'med',topic:'DP'}]
+  },
+  {
+    day:9, title:'Node.js + Express',
+    blocks:[
+      {color:'#68a063',time:'Hour 1 · 0:00–1:00',title:'Node.js Internals',items:['<strong>Event loop phases:</strong> timers, I/O, poll, check, close','<strong>Microtask queue:</strong> Promise.then runs before macrotasks','<strong>libuv thread pool:</strong> how async I/O works under hood','<strong>Cluster module:</strong> multi-core, PM2 cluster mode','<strong>Streams:</strong> Readable, Writable, Transform, backpressure']},
+      {color:'#68a063',time:'Hour 2 · 1:00–2:00',title:'Express + REST Patterns',items:['<strong>Middleware pipeline:</strong> next(), error middleware (4 args)','<strong>JWT middleware:</strong> implement from scratch','<strong>Rate limiting:</strong> express-rate-limit, sliding window','<strong>Helmet + CORS:</strong> security headers','<strong>Async error handling:</strong> asyncHandler wrapper','<strong>TypeScript:</strong> typing req/res, interfaces for DTOs']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Backtracking',items:['Subsets <span class="lc-tag">LC 78</span>','Permutations <span class="lc-tag">LC 46</span>','Combination Sum <span class="lc-tag">LC 39</span>','Word Search <span class="lc-tag">LC 79</span>']}
+    ],
+    lc:[{name:'Subsets',diff:'med',topic:'Backtracking'},{name:'Permutations',diff:'med',topic:'Backtracking'},{name:'Combination Sum',diff:'med',topic:'Backtracking'},{name:'Word Search',diff:'med',topic:'Backtracking'}]
+  },
+  {
+    day:10, title:'Kafka + Event-Driven',
+    blocks:[
+      {color:'#9ca3af',time:'Hour 1 · 0:00–1:00',title:'Kafka Architecture',items:['<strong>Broker, Topic, Partition, Offset, Consumer Group</strong>','<strong>Partitioning:</strong> key-based, custom partitioner','<strong>Replication:</strong> ISR, leader/follower, acks','<strong>Retention:</strong> time-based, log compaction','<strong>Consumer rebalancing:</strong> partition assignment, group coordinator']},
+      {color:'#9ca3af',time:'Hour 2 · 1:00–2:00',title:'Kafka Guarantees + Spring',items:['<strong>Delivery:</strong> at-most-once, at-least-once, exactly-once','<strong>Producer:</strong> acks=all, retries, idempotent, batch.size','<strong>Consumer:</strong> manual vs auto commit, seek','<strong>Spring Kafka:</strong> @KafkaListener, KafkaTemplate, DLT','<strong>Outbox pattern:</strong> solve dual-write problem','<strong>Saga choreography:</strong> event chain across services']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Trie + Sorting',items:['Implement Trie <span class="lc-tag">LC 208</span>','Word Search II <span class="lc-tag">LC 212</span>','Sort Colors <span class="lc-tag">LC 75</span>','Merge Sort (implement)','Quick Sort (implement)']}
+    ],
+    lc:[{name:'Implement Trie (Prefix Tree)',diff:'med',topic:'Trie'},{name:'Word Search II',diff:'hard',topic:'Trie+Backtracking'},{name:'Sort Colors',diff:'med',topic:'Two Pointers'}]
+  },
+  {
+    day:11, title:'System Design I',
+    blocks:[
+      {color:'#a78bfa',time:'Hour 1 · 0:00–1:00',title:'SD Fundamentals',items:['<strong>Scalability:</strong> vertical vs horizontal scaling','<strong>Load balancing:</strong> round-robin, least-conn, consistent hashing','<strong>Caching:</strong> cache-aside, write-through, write-behind, CDN','<strong>Database scaling:</strong> read replicas, sharding, federation','<strong>CAP + PACELC:</strong> real-world trade-offs','<strong>Back-of-envelope:</strong> QPS, storage estimation']},
+      {color:'#a78bfa',time:'Hour 2 · 1:00–2:00',title:'Design: URL Shortener',items:['Requirements: 100M URLs/day, low latency redirects','<strong>API:</strong> POST /shorten, GET /{code} → 301 vs 302','<strong>Code gen:</strong> Base62(autoIncrement ID)','<strong>Storage:</strong> SQL vs NoSQL trade-off, schema','<strong>Cache:</strong> Redis for top 20% URLs','<strong>Analytics:</strong> async via Kafka, don\'t block redirect']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Intervals',items:['Merge Intervals <span class="lc-tag">LC 56</span>','Insert Interval <span class="lc-tag">LC 57</span>','Non-Overlapping Intervals <span class="lc-tag">LC 435</span>','Meeting Rooms II <span class="lc-tag">LC 253</span>']}
+    ],
+    lc:[{name:'Merge Intervals',diff:'med',topic:'Intervals'},{name:'Insert Interval',diff:'med',topic:'Intervals'},{name:'Non-Overlapping Intervals',diff:'med',topic:'Greedy'},{name:'Meeting Rooms II',diff:'med',topic:'Heap'}]
+  },
+  {
+    day:12, title:'System Design II',
+    blocks:[
+      {color:'#a78bfa',time:'Hour 1 · 0:00–1:00',title:'Design: Notification System',items:['<strong>Channels:</strong> push (FCM/APNs), email (SES), SMS (Twilio)','<strong>Architecture:</strong> service → Kafka topics → channel workers','<strong>Reliability:</strong> retry, exponential backoff, DLT','<strong>User preferences:</strong> DB + Redis cache for opt-in/out','<strong>Rate limiting:</strong> per-user notification throttle','<strong>Observability:</strong> delivery status, dashboards']},
+      {color:'#a78bfa',time:'Hour 2 · 1:00–2:00',title:'Design: News Feed',items:['<strong>Fan-out strategies:</strong> push (write), pull (read), hybrid','<strong>Feed ranking:</strong> score = recency × engagement','<strong>Pagination:</strong> cursor-based for infinite scroll','<strong>Search autocomplete:</strong> Trie, top-K per prefix','<strong>Elasticsearch:</strong> inverted index, BM25 scoring','Back-of-envelope: 500M users, 10 posts/day = 5B/day writes']},
+      {color:'#f472b6',time:'Hour 3 · 2:00–3:00',title:'DSA: Bit Manipulation',items:['Single Number <span class="lc-tag">LC 136</span>','Number of 1 Bits <span class="lc-tag">LC 191</span>','Reverse Bits <span class="lc-tag">LC 190</span>','Power of Two <span class="lc-tag">LC 231</span>']}
+    ],
+    lc:[{name:'Single Number',diff:'easy',topic:'Bit XOR'},{name:'Number of 1 Bits',diff:'easy',topic:'Bit'},{name:'Reverse Bits',diff:'easy',topic:'Bit'},{name:'Power of Two',diff:'easy',topic:'Bit'}]
+  },
+  {
+    day:13, title:'DSA Blitz — Hard Problems',
+    blocks:[
+      {color:'#f472b6',time:'Hour 1 · 0:00–1:00',title:'Advanced DP',items:['0/1 Knapsack (1D optimized)','Longest Increasing Subsequence O(n log n) <span class="lc-tag">LC 300</span>','Edit Distance <span class="lc-tag">LC 72 ⭐</span>','Partition Equal Subset Sum <span class="lc-tag">LC 416</span>','Kadane\'s Algorithm — Max Subarray <span class="lc-tag">LC 53</span>']},
+      {color:'#f472b6',time:'Hour 2 · 1:00–2:00',title:'Hard Patterns (Timed)',items:['Monotonic Stack — Largest Rectangle <span class="lc-tag">LC 84 ⭐</span>','Sliding Window Hard — Min Window Substring <span class="lc-tag">LC 76 ⭐</span>','Topological Sort — Course Schedule II <span class="lc-tag">LC 210</span>','Union Find — Number of Connected Components <span class="lc-tag">LC 323</span>','25-min timer per problem: write approach at 10min if stuck']},
+      {color:'#fb923c',time:'Hour 3 · 2:00–3:00',title:'Senior Coding Patterns',items:['Implement thread-safe blocking queue from scratch (Java)','Write Strategy, Observer, Factory patterns (5 min each)','SOLID principles: bad code → good code refactor','Analyze time/space complexity of your last 10 problems']}
+    ],
+    lc:[{name:'Edit Distance',diff:'hard',topic:'DP'},{name:'Largest Rectangle in Histogram',diff:'hard',topic:'Monotonic Stack'},{name:'Minimum Window Substring',diff:'hard',topic:'Sliding Window'},{name:'Course Schedule II',diff:'med',topic:'Topo Sort'}]
+  },
+  {
+    day:14, title:'Mock Interview Day 🎯',
+    blocks:[
+      {color:'#22d3a0',time:'Hour 1 · 0:00–1:00',title:'Mock Coding Round',items:['Pick 2 problems BLINDLY from NeetCode — set 45-min timer','<strong>Talk out loud:</strong> approach, edge cases, complexity','Problem 1 (25 min): Medium — arrays/strings/trees','Problem 2 (20 min): Medium — DP or graph','After: review, note what went right/wrong']},
+      {color:'#a78bfa',time:'Hour 2 · 1:00–2:00',title:'Mock System Design',items:['Pick: Design Twitter / Uber / Chat System / Distributed Cache','<strong>Template:</strong> 5min requirements → 10min HLD → 20min deep-dive → 10min bottlenecks','<strong>Must cover:</strong> API design, DB schema, caching, Kafka, scaling','Record yourself — review communication, structure, confidence','Evaluate: Did you estimate scale? Cover failure scenarios? Discuss trade-offs?']},
+      {color:'#fb923c',time:'Hour 3 · 2:00–3:00',title:'HR + Final Checklist',items:['Mock HR: "Tell me about yourself", "Greatest achievement", "Handle conflict"','Sr. SWE: "Architecture disagreement with senior?", "Mentoring while staying hands-on?"','GitHub profile reviewed ✓ · LinkedIn updated ✓ · Portfolio ready ✓','Interview setup: camera, audio, screen share, IDE ready','🎯 No new topics — light review only. Sleep well. You\'ve earned it.']}
+    ],
+    lc:[{name:'Your choice — 2 random NeetCode problems',diff:'med',topic:'Mixed'},{name:'Trapping Rain Water',diff:'hard',topic:'Two Pointers'},{name:'Serialize and Deserialize Binary Tree',diff:'hard',topic:'Tree'}]
+  }
+];
+
+// ═══════════════════════════════════════════════
+// MOCK INTERVIEW MODES
+// ═══════════════════════════════════════════════
+const MOCK_MODES = [
+  {key:'mock',icon:'🎯',color:'#22d3a0',bg:'rgba(34,211,160,.1)',title:'Full Mock Interview',desc:'AI asks realistic Sr. SWE questions · Scored with detailed feedback · 10 questions'},
+  {key:'concepts',icon:'📖',color:'#9b7ff4',bg:'rgba(155,127,244,.1)',title:'Concept Q&A',desc:'Focused flashcard-style session · Explanation + code after each answer'},
+  {key:'coding',icon:'💻',color:'#38bdf8',bg:'rgba(56,189,248,.1)',title:'Coding Round',desc:'Describe your approach to DSA problems · AI evaluates logic & complexity'},
+  {key:'system',icon:'🏗',color:'#a78bfa',bg:'rgba(167,139,250,.1)',title:'System Design',desc:'Design systems out loud · AI probes decisions on DB, caching, Kafka, scaling'},
+  {key:'behav',icon:'🤝',color:'#f97316',bg:'rgba(249,115,22,.1)',title:'Behavioral Round',desc:'STAR method practice · Leadership, conflict, growth — senior-level questions'}
+];
+
+</script>
+<script>
+// ═══════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════
+let state = {
+  streak: 0, xp: 0, lastVisit: null,
+  completedDays: [],
+  blocksDone: {}, // "day-blockIdx": true
+  quizScores: {}, // topicKey: {correct, total}
+  currentDay: 0,
+  currentWeek: 0,
+};
+
+let quizState = { topic: null, qIndex: 0, correct: 0, answers: [] };
+let chatConvo = [];
+let chatMode = null;
+let chatLoading = false;
+let deferredInstall = null;
+
+// ═══════════════════════════════════════════════
+// PERSISTENCE
+// ═══════════════════════════════════════════════
+function saveState() {
+  try { localStorage.setItem('icState', JSON.stringify(state)); } catch(e) {}
+}
+function loadState() {
+  try {
+    const s = localStorage.getItem('icState');
+    if (s) state = { ...state, ...JSON.parse(s) };
+  } catch(e) {}
+}
+
+// ═══════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════
+window.addEventListener('load', () => {
+  loadState();
+  checkStreak();
+  renderHome();
+  renderConceptTabs();
+  renderConceptList('java');
+  renderQuizTopics();
+  renderPlanner();
+  renderMockModes();
+  setupInstallPrompt();
+
+  setTimeout(() => {
+    const splash = document.getElementById('splash');
+    splash.classList.add('hide');
+    setTimeout(() => splash.remove(), 500);
+  }, 1200);
+});
+
+function checkStreak() {
+  const today = new Date().toDateString();
+  if (state.lastVisit === today) return;
+  if (state.lastVisit === new Date(Date.now() - 86400000).toDateString()) {
+    state.streak++;
+  } else if (state.lastVisit && state.lastVisit !== today) {
+    state.streak = 1;
+  } else {
+    state.streak = Math.max(1, state.streak);
+  }
+  state.lastVisit = today;
+  state.xp += 10;
+  saveState();
+}
+
+// ═══════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.bnav-item').forEach(b => b.classList.remove('active'));
+  const pageEl = document.getElementById('page-' + page);
+  if (pageEl) pageEl.classList.add('active');
+  const idx = ['home','concepts','quiz','planner','mock'].indexOf(page);
+  const bnavItems = document.querySelectorAll('.bnav-item');
+  if (bnavItems[idx]) bnavItems[idx].classList.add('active');
+
+  if (page === 'quiz') {
+    showEl('quiz-home-view');
+    hideEl('quiz-active-view');
+    renderQuizTopics();
+  }
+  if (page === 'mock') {
+    showEl('mock-home-view');
+    hideEl('chat-view');
+    renderMockModes();
+  }
+  if (page === 'home') renderHome();
+  if (page === 'planner') renderPlanner();
+  if (page === 'concepts') { renderConceptTabs(); renderConceptList(activeConceptTab); }
+}
+
+function showEl(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = '';
+}
+function hideEl(id) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = 'none';
+}
+
+// ═══════════════════════════════════════════════
+// HOME
+// ═══════════════════════════════════════════════
+function renderHome() {
+  document.getElementById('streakNum').textContent = state.streak;
+  document.getElementById('xpNum').textContent = state.xp;
+
+  const done = state.completedDays.length;
+  const pct = Math.round((done / 14) * 100);
+  document.getElementById('planPct').textContent = pct + '%';
+  document.getElementById('planProgress').style.width = pct + '%';
+
+  // Current day badge
+  const dayNum = Math.min(done + 1, 14);
+  document.getElementById('todayBadge').textContent = 'Day ' + dayNum;
+
+  // Today's topics
+  const todayData = PLAN[Math.min(done, 13)];
+  const container = document.getElementById('todayTopics');
+  container.innerHTML = todayData.blocks.map((b, i) => {
+    const key = `${todayData.day}-${i}`;
+    const isDone = state.blocksDone[key];
+    return `<div class="topic-item" onclick="nav('planner')">
+      <div class="topic-dot" style="background:${b.color}"></div>
+      <h4>${b.title}</h4>
+      <span class="ti-meta">${b.time.split('·')[0].trim()}</span>
+      <span class="topic-check ${isDone ? 'done' : ''}">
+        ${isDone ? '✅' : '○'}
+      </span>
+    </div>`;
+  }).join('');
+}
+
+// ═══════════════════════════════════════════════
+// CONCEPTS
+// ═══════════════════════════════════════════════
+let activeConceptTab = 'java';
+function renderConceptTabs() {
+  const tabs = document.getElementById('conceptTabs');
+  tabs.innerHTML = Object.entries(CONCEPTS).map(([key, t]) =>
+    `<button class="ctab ${key === activeConceptTab ? 'active' : ''}" onclick="switchConceptTab('${key}')">${t.icon} ${t.label}</button>`
+  ).join('');
+}
+
+function switchConceptTab(key) {
+  activeConceptTab = key;
+  renderConceptTabs();
+  renderConceptList(key);
+}
+
+function renderConceptList(key) {
+  const topic = CONCEPTS[key];
+  const list = document.getElementById('conceptList');
+  list.innerHTML = topic.cards.map((card, i) => `
+    <div class="ccard" id="ccard-${key}-${i}">
+      <div class="ccard-head" onclick="toggleCard('${key}',${i})">
+        <div class="ccard-icon" style="background:${topic.color}22;border:1px solid ${topic.color}44">
+          ${topic.icon}
+        </div>
+        <div class="ccard-meta">
+          <h3>${card.title}</h3>
+          <p>${card.tag} · ${key.toUpperCase()}</p>
+        </div>
+        <span class="ccard-chevron">›</span>
+      </div>
+      <div class="ccard-body">${card.body}</div>
+    </div>
+  `).join('');
+}
+
+function toggleCard(key, i) {
+  const card = document.getElementById(`ccard-${key}-${i}`);
+  const wasOpen = card.classList.contains('open');
+  document.querySelectorAll('.ccard').forEach(c => c.classList.remove('open'));
+  if (!wasOpen) {
+    card.classList.add('open');
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+}
+
+// ═══════════════════════════════════════════════
+// QUIZ ENGINE
+// ═══════════════════════════════════════════════
+function renderQuizTopics() {
+  const list = document.getElementById('quizTopicList');
+  list.innerHTML = QUIZ_TOPICS.map(t => {
+    const score = state.quizScores[t.key];
+    const scoreStr = score ? `${score.correct}/${score.total}` : `${t.questions.length} Qs`;
+    return `<div class="quiz-topic-btn" onclick="startQuiz('${t.key}')">
+      <div class="qtb-icon" style="background:${t.color}22;border:1px solid ${t.color}44">${t.icon}</div>
+      <div class="qtb-meta">
+        <h3>${t.label}</h3>
+        <p>${t.questions.length} questions · Tap to start</p>
+      </div>
+      <div class="qtb-count">${scoreStr}</div>
+    </div>`;
+  }).join('');
+}
+
+function startQuiz(topicKey) {
+  const topic = QUIZ_TOPICS.find(t => t.key === topicKey);
+  if (!topic) return;
+  quizState = { topic, qIndex: 0, correct: 0, answers: [], selected: null };
+  hideEl('quiz-home-view');
+  const activeView = document.getElementById('quiz-active-view');
+  activeView.style.display = 'flex';
+  activeView.style.flexDirection = 'column';
+  activeView.style.overflow = 'hidden';
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const { topic, qIndex } = quizState;
+  const q = topic.questions[qIndex];
+  const pct = (qIndex / topic.questions.length) * 100;
+  const letters = ['A','B','C','D'];
+
+  const activeView = document.getElementById('quiz-active-view');
+  activeView.innerHTML = `
+    <div class="quiz-topbar">
+      <button class="quiz-back" onclick="exitQuiz()">← Back</button>
+      <div class="quiz-progress-wrap">
+        <div class="quiz-progress-bar">
+          <div class="quiz-progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <span class="quiz-counter">${qIndex+1}/${topic.questions.length}</span>
+    </div>
+    <div class="quiz-scroll" id="quizScroll">
+      <span class="q-difficulty diff-${q.diff}">${q.diff.toUpperCase()}</span>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options">
+        ${q.options.map((opt, i) => `
+          <button class="q-option" id="opt-${i}" onclick="selectOption(${i})">
+            <div class="q-opt-letter">${letters[i]}</div>
+            <div class="q-opt-text">${opt}</div>
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-explanation" id="qExplanation">
+        <div class="q-exp-title" id="qExpTitle">Explanation</div>
+        <div class="q-exp-text">${q.explanation}</div>
+      </div>
+    </div>
+    <div class="quiz-action-bar">
+      <button class="q-submit-btn" id="submitBtn" onclick="submitAnswer()" disabled>Submit Answer</button>
+    </div>
+  `;
+  quizState.selected = null;
+}
+
+function selectOption(i) {
+  if (quizState.submitted) return;
+  quizState.selected = i;
+  document.querySelectorAll('.q-option').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('submitBtn').disabled = false;
+}
+
+function submitAnswer() {
+  const { topic, qIndex, selected } = quizState;
+  const q = topic.questions[qIndex];
+  quizState.submitted = true;
+
+  const isCorrect = selected === q.answer;
+  if (isCorrect) quizState.correct++;
+
+  document.querySelectorAll('.q-option').forEach((el, i) => {
+    el.setAttribute('disabled', 'true');
+    el.onclick = null;
+    if (i === q.answer) el.classList.add('correct');
+    else if (i === selected && !isCorrect) el.classList.add('wrong');
+  });
+
+  document.getElementById('qExplanation').classList.add('show');
+  const title = document.getElementById('qExpTitle');
+  title.textContent = isCorrect ? '✅ Correct!' : '❌ Incorrect';
+  title.style.color = isCorrect ? 'var(--green)' : 'var(--red)';
+
+  const btn = document.getElementById('submitBtn');
+  const isLast = qIndex + 1 >= topic.questions.length;
+  btn.textContent = isLast ? 'See Results →' : 'Next Question →';
+  btn.disabled = false;
+  btn.onclick = isLast ? showQuizResult : nextQuestion;
+
+  if (isCorrect) { state.xp += 5; saveState(); }
+}
+
+function nextQuestion() {
+  quizState.qIndex++;
+  quizState.submitted = false;
+  renderQuizQuestion();
+}
+
+function showQuizResult() {
+  const { topic, correct } = quizState;
+  const total = topic.questions.length;
+  const pct = Math.round((correct / total) * 100);
+  state.quizScores[topic.key] = { correct, total };
+  state.xp += correct * 10;
+  saveState();
+
+  const emoji = pct >= 80 ? '🎉' : pct >= 60 ? '👍' : '📚';
+  const msg = pct >= 80 ? 'Excellent! You\'re ready.' : pct >= 60 ? 'Good effort! Review weak areas.' : 'Keep studying — review the concept sheet.';
+
+  document.getElementById('quiz-active-view').innerHTML = `
+    <div class="quiz-scroll">
+      <div class="quiz-result">
+        <div class="result-circle" style="--pct:${pct}%">
+          <div class="result-inner">
+            <div class="result-pct">${pct}%</div>
+            <div class="result-label">Score</div>
+          </div>
+        </div>
+        <div class="result-title">${emoji} Quiz Complete</div>
+        <div class="result-sub">${msg}</div>
+        <div class="result-stats">
+          <div class="rstat"><div class="rstat-num" style="color:var(--green)">${correct}</div><div class="rstat-label">Correct</div></div>
+          <div class="rstat"><div class="rstat-num" style="color:var(--red)">${total-correct}</div><div class="rstat-label">Wrong</div></div>
+          <div class="rstat"><div class="rstat-num" style="color:var(--yellow)">${correct*10}</div><div class="rstat-label">XP Earned</div></div>
+        </div>
+        <button class="result-btn primary" onclick="startQuiz('${topic.key}')">Try Again</button>
+        <button class="result-btn sec" onclick="exitQuiz()">Back to Topics</button>
+      </div>
+    </div>
+  `;
+  renderHome();
+}
+
+function exitQuiz() {
+  showEl('quiz-home-view');
+  hideEl('quiz-active-view');
+  renderQuizTopics();
+}
+
+// ═══════════════════════════════════════════════
+// PLANNER
+// ═══════════════════════════════════════════════
+let currentWeek = 0;
+let currentDayIdx = 0;
+
+function renderPlanner() {
+  renderDayTabs();
+  renderDayPlan();
+}
+
+function renderDayTabs() {
+  const start = currentWeek * 7;
+  const end = Math.min(start + 7, 14);
+  const today = new Date();
+  document.getElementById('weekTitle').textContent =
+    currentWeek === 0 ? 'Week 1 — Foundations' : 'Week 2 — Advanced';
+
+  const tabs = document.getElementById('dayTabs');
+  tabs.innerHTML = PLAN.slice(start, end).map((d, i) => {
+    const idx = start + i;
+    const done = state.completedDays.includes(d.day);
+    const isActive = idx === currentDayIdx;
+    return `<button class="day-tab ${isActive ? 'active' : ''} ${done ? 'done' : ''}"
+      onclick="selectDay(${idx})">
+      <span class="dt-name">D${d.day}</span>
+      <span class="dt-num">${d.day}</span>
+      <span class="dt-dot"></span>
+    </button>`;
+  }).join('');
+}
+
+function selectDay(idx) {
+  currentDayIdx = idx;
+  currentWeek = idx < 7 ? 0 : 1;
+  renderDayTabs();
+  renderDayPlan();
+}
+
+function changeWeek(dir) {
+  const newWeek = currentWeek + dir;
+  if (newWeek < 0 || newWeek > 1) return;
+  currentWeek = newWeek;
+  currentDayIdx = currentWeek * 7;
+  renderDayTabs();
+  renderDayPlan();
+}
+
+function renderDayPlan() {
+  const d = PLAN[currentDayIdx];
+  const container = document.getElementById('planDay');
+
+  const blocksHtml = d.blocks.map((b, i) => {
+    const key = `${d.day}-${i}`;
+    const done = state.blocksDone[key];
+    const itemsHtml = b.items.map(item => `<li>${item}</li>`).join('');
+    return `<div class="plan-block" id="pb-${key}">
+      <div class="plan-block-head" onclick="toggleBlock('${key}')">
+        <div class="pb-color" style="background:${b.color}"></div>
+        <div class="pb-meta">
+          <div class="pb-time">${b.time}</div>
+          <div class="pb-title">${b.title}</div>
+        </div>
+        <button class="pb-check ${done ? 'done' : ''}"
+          onclick="toggleBlockDone(event,'${key}',${d.day})">
+          ${done ? '✓' : ''}
+        </button>
+      </div>
+      <div class="plan-block-items"><ul>${itemsHtml}</ul></div>
+    </div>`;
+  }).join('');
+
+  const lcHtml = d.lc.map(p => {
+    const diffColor = p.diff === 'easy' ? 'var(--green)' : p.diff === 'med' ? 'var(--yellow)' : 'var(--red)';
+    return `<div class="lc-problem">
+      <div class="lc-diff-dot" style="background:${diffColor}"></div>
+      <span class="lc-name">${p.name}</span>
+      <span class="lc-topic">${p.topic}</span>
+    </div>`;
+  }).join('');
+
+  container.innerHTML = `
+    <div class="section-label" style="margin-top:0">Day ${d.day} · ${d.title}</div>
+    ${blocksHtml}
+    <div class="section-label">📌 Today's LeetCode Problems</div>
+    <div class="plan-lc-row">${lcHtml}</div>
+  `;
+}
+
+function toggleBlock(key) {
+  const el = document.getElementById(`pb-${key}`);
+  el?.classList.toggle('open');
+}
+
+function toggleBlockDone(e, key, dayNum) {
+  e.stopPropagation();
+  state.blocksDone[key] = !state.blocksDone[key];
+  if (state.blocksDone[key]) { state.xp += 15; }
+
+  // Check if all 3 blocks of the day are done
+  const allDone = [0,1,2].every(i => state.blocksDone[`${dayNum}-${i}`]);
+  if (allDone && !state.completedDays.includes(dayNum)) {
+    state.completedDays.push(dayNum);
+    state.xp += 50;
+  }
+  saveState();
+  renderDayPlan();
+  renderDayTabs();
+  renderHome();
+}
+
+// ═══════════════════════════════════════════════
+// MOCK INTERVIEW
+// ═══════════════════════════════════════════════
+function renderMockModes() {
+  const container = document.getElementById('mockModes');
+  container.innerHTML = MOCK_MODES.map(m => `
+    <div class="mock-mode-btn" onclick="startMock('${m.key}')">
+      <div class="mock-mode-icon" style="background:${m.bg};border:1px solid ${m.color}44">${m.icon}</div>
+      <div class="mock-meta">
+        <h3>${m.title}</h3>
+        <p>${m.desc}</p>
+      </div>
+      <span class="mock-arr">›</span>
+    </div>
+  `).join('');
+}
+
+function startMock(modeKey) {
+  chatMode = modeKey;
+  chatConvo = [];
+  totalChatScore = 0;
+  hideEl('mock-home-view');
+  const chatView = document.getElementById('chat-view');
+  chatView.style.display = 'flex';
+
+  const modeInfo = MOCK_MODES.find(m => m.key === modeKey);
+  chatView.innerHTML = `
+    <div class="chat-topbar">
+      <button class="chat-back" onclick="exitChat()">←</button>
+      <div class="chat-info">
+        <h3>${modeInfo.icon} ${modeInfo.title}</h3>
+        <p>Senior Full Stack · AI Interviewer</p>
+      </div>
+      <div class="chat-score" id="chatScore">0 pts</div>
+    </div>
+    <div class="chat-msgs" id="chatMsgs"></div>
+    <div class="chat-inputbar">
+      <div class="chat-hint-row">
+        <button class="hint-chip" onclick="sendQuickAction('hint')">💡 Hint</button>
+        <button class="hint-chip" onclick="sendQuickAction('skip')">⏭ Skip</button>
+        <button class="hint-chip" onclick="sendQuickAction('example')">📝 Example</button>
+        <button class="hint-chip" onclick="sendQuickAction('score')">📊 My Score</button>
+      </div>
+      <div class="chat-row">
+        <textarea class="chat-textarea" id="chatInput"
+          placeholder="Type your answer…"
+          onkeydown="handleChatKey(event)"
+          oninput="autoResizeChat(this)"></textarea>
+        <button class="chat-send" id="chatSend" onclick="sendChatMsg()">↑</button>
+      </div>
+    </div>
+  `;
+
+  chatFirstMessage();
+}
+
+function exitChat() {
+  showEl('mock-home-view');
+  hideEl('chat-view');
+  renderMockModes();
+}
+
+async function chatFirstMessage() {
+  const topicList = Object.keys(CONCEPTS).join(', ');
+  const starters = {
+    mock: `Hello! I'm ready for my Senior Full Stack Developer interview. My stack includes Java, Spring Boot, React, Node.js, SQL, NoSQL, and Kafka. Please start with the first question.`,
+    concepts: `I want to drill technical concepts for my Sr. SWE interview. Topics I'm studying: Java, Spring Boot, React, Node.js, SQL, NoSQL, Kafka. Please start with question 1.`,
+    coding: `I want to practice coding problems for my Sr. SWE interview. Please give me the first problem — I'll describe my algorithm and approach in detail.`,
+    system: `I want to practice system design. Please give me a system to design. I'm a Senior Full Stack Engineer familiar with: Java, Spring Boot, React, Node.js, Kafka, SQL, MongoDB, Redis.`,
+    behav: `I want to practice behavioral interview questions for a Senior Software Engineer role. Please start with question 1.`
+  };
+
+  chatConvo = [{ role: 'user', content: starters[chatMode] }];
+  await callClaudeChat();
+}
+
+async function sendChatMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text || chatLoading) return;
+  input.value = '';
+  input.style.height = '42px';
+  addChatMsg('user', text);
+  chatConvo.push({ role: 'user', content: text });
+  await callClaudeChat();
+}
+
+async function sendQuickAction(action) {
+  const msgs = {
+    hint: "Can you give me a hint for the current question without revealing the full answer?",
+    skip: "Please skip this question and ask me the next one.",
+    example: "Can you give me a code example for the concept behind this question?",
+    score: "What is my current score and overall performance so far in this session?"
+  };
+  chatConvo.push({ role: 'user', content: msgs[action] });
+  addChatMsg('user', msgs[action]);
+  await callClaudeChat();
+}
+
+let totalChatScore = 0;
+async function callClaudeChat() {
+  setChatLoading(true);
+  try {
+    const system = buildChatSystem();
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 900,
+        system,
+        messages: chatConvo
+      })
+    });
+    const data = await res.json();
+    if (data.error) throw new Error(data.error.message);
+    const reply = data.content.map(c => c.text || '').join('');
+    chatConvo.push({ role: 'assistant', content: reply });
+    addChatMsg('ai', reply, true);
+
+    const scoreMatch = reply.match(/(\d+)\s*\/\s*10/);
+    if (scoreMatch) {
+      totalChatScore += parseInt(scoreMatch[1]);
+      const scoreEl = document.getElementById('chatScore');
+      if (scoreEl) scoreEl.textContent = totalChatScore + ' pts';
+      state.xp += parseInt(scoreMatch[1]);
+      saveState();
+      renderHome();
+    }
+  } catch(e) {
+    addChatMsg('ai', '⚠️ Connection error. Check network and try again.');
+  }
+  setChatLoading(false);
+}
+
+function buildChatSystem() {
+  const modes = {
+    mock: `You are a strict, experienced Senior Technical Interviewer at a top Indian tech company (Swiggy, Flipkart, Razorpay, or a FAANG subsidiary).
+
+Rules:
+1. Ask ONE realistic Senior Software Engineer question per turn. Mix Java, Spring Boot, React, Node.js, SQL, NoSQL, Kafka, and System Design.
+2. After each answer, give STRUCTURED feedback:
+   - Rating: ✅ Excellent / ⚡ Good / ⚠️ Needs Work / ❌ Incomplete
+   - What they got RIGHT (specific)
+   - What they MISSED or should add
+   - Score: X/10
+   - Then ask the NEXT question
+3. Start medium difficulty, increase to hard.
+4. Be concise and direct — real interviewers don't pad answers.
+5. For Sr. SWE, expect: system thinking, trade-off reasoning, production experience.`,
+
+    concepts: `You are a technical mentor helping someone rapidly learn concepts for a Sr. Full Stack interview.
+
+Rules:
+1. Ask ONE focused conceptual question per turn from: Java, Spring Boot, React, Node.js, SQL, NoSQL, Kafka.
+2. After the answer:
+   - Give the CORRECT answer clearly with code examples where helpful
+   - Explain WHY it works that way
+   - Score: X/10
+   - Ask the next question
+3. Use code snippets freely. Be educational but concise.`,
+
+    coding: `You are a coding interviewer for a Senior Software Engineer role.
+
+Rules:
+1. Give ONE LeetCode-style problem (Medium or Hard). Describe it clearly.
+2. The candidate will DESCRIBE their approach in text (no live code editor).
+3. Evaluate: algorithm correctness, time/space complexity, edge cases.
+4. Ask follow-ups: "Can you optimize?", "What if input is sorted?", "What are edge cases?"
+5. Score: X/10 for each answer.`,
+
+    system: `You are a System Design interviewer for a Senior Software Engineer role.
+
+Rules:
+1. Give ONE system design challenge (URL shortener, Twitter, Uber, Chat, Notification System).
+2. PROBE after each component — ask about: scale, DB choice, caching, queues, failures.
+3. Evaluate: requirements clarity, component depth, trade-off reasoning, production thinking.
+4. Guide with questions if they miss key areas (CAP, caching, async processing).
+5. Score components as they're designed.`,
+
+    behav: `You are a behavioral interviewer assessing a Senior Software Engineer.
+
+Rules:
+1. Ask senior-level behavioral questions using STAR (Situation, Task, Action, Result).
+2. Focus on: technical leadership, driving large projects, mentoring, cross-team influence, ambiguity.
+3. After each answer, evaluate:
+   - Structure (STAR followed?)
+   - Impact (was it quantified/specific?)
+   - Seniority (shows leadership, ownership, scale?)
+   - Score: X/10
+4. Follow up with probing questions.`
+  };
+  return modes[chatMode] || modes.mock;
+}
+
+function addChatMsg(role, text, parseScore = false) {
+  const msgs = document.getElementById('chatMsgs');
+  if (!msgs) return;
+  const div = document.createElement('div');
+  div.className = `cmsg ${role}`;
+
+  let pills = '';
+  if (parseScore && role === 'ai') {
+    if (/✅|Excellent/i.test(text)) pills += `<span class="fb-pill fp-good">✅ Excellent</span>`;
+    else if (/⚡|Good/i.test(text)) pills += `<span class="fb-pill fp-ok">⚡ Good</span>`;
+    else if (/⚠️|Needs Work/i.test(text)) pills += `<span class="fb-pill fp-bad">⚠️ Needs Work</span>`;
+    const sm = text.match(/(\d+)\s*\/\s*10/);
+    if (sm) pills += `<span class="fb-pill fp-score">${sm[1]}/10</span>`;
+    if (pills) pills = `<div class="fb-pills">${pills}</div>`;
+  }
+
+  div.innerHTML = `
+    <div class="cmsg-av">${role === 'ai' ? '🤖' : '👤'}</div>
+    <div class="cmsg-bubble">${formatMsg(text)}${pills}</div>
+  `;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function formatMsg(text) {
+  return text
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/```[\w]*\n?([\s\S]*?)```/g, '<pre>$1</pre>')
+    .replace(/`([^`\n]+)`/g, '<code>$1</code>')
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/^#{1,3} (.+)$/gm, '<strong>$1</strong>')
+    .replace(/^[-•] (.+)$/gm, '• $1')
+    .replace(/\n\n+/g, '<br><br>')
+    .replace(/\n/g, '<br>');
+}
+
+function setChatLoading(val) {
+  chatLoading = val;
+  const send = document.getElementById('chatSend');
+  if (send) send.disabled = val;
+  const msgs = document.getElementById('chatMsgs');
+  if (!msgs) return;
+  if (val) {
+    const t = document.createElement('div');
+    t.className = 'cmsg ai'; t.id = 'typing';
+    t.innerHTML = `<div class="cmsg-av">🤖</div><div class="cmsg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>`;
+    msgs.appendChild(t);
+    msgs.scrollTop = msgs.scrollHeight;
+  } else {
+    document.getElementById('typing')?.remove();
+  }
+}
+
+function handleChatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChatMsg(); }
+}
+
+function autoResizeChat(el) {
+  el.style.height = '42px';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+
+// ═══════════════════════════════════════════════
+// PWA INSTALL
+// ═══════════════════════════════════════════════
+function setupInstallPrompt() {
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredInstall = e;
+    document.getElementById('installBanner').classList.remove('hidden');
+  });
+
+  document.getElementById('installBtn')?.addEventListener('click', async () => {
+    if (!deferredInstall) return;
+    deferredInstall.prompt();
+    const { outcome } = await deferredInstall.userChoice;
+    if (outcome === 'accepted') {
+      document.getElementById('installBanner').classList.add('hidden');
+    }
+    deferredInstall = null;
+  });
+
+  window.addEventListener('appinstalled', () => {
+    document.getElementById('installBanner').classList.add('hidden');
+  });
+}
+
+</script>
+</body>
+</html>
